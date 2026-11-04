@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kairos · The Appointed Time · Worship Presentation Software</title>
     <link rel="icon" type="image/jpeg" href="icon.ico" />
-<meta name="description" content="Kairos is presentation software for church services. Plan the running order, search songs and scripture offline, preview privately, and take slides live. Windows and macOS, pay once.">
+<meta name="description" content="Kairos is presentation software for church services. Plan the running order, search songs and scripture offline, preview privately, and take slides live. Windows and macOS, 100% free by request.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
@@ -146,6 +146,13 @@ h2 { font-size: clamp(1.85rem, 3.5vw, 2.7rem); letter-spacing: -.01em; }
 h3 { font-size: 1.35rem; }
 h4 { font-size: 1.1rem; }
 p { margin: 0; }
+.lede mark {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  padding: 0 .35em;
+  border-radius: 5px;
+}
 
 .wrap {
   max-width: var(--wrap);
@@ -362,35 +369,11 @@ section[id] { scroll-margin-top: 76px; }
 .spec-pill svg { color: var(--accent); }
 
 /* Interactive Hero Mockup */
-.stage { margin-top: clamp(28px, 4vw, 48px); }
-.stage-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.stage-cap { font-size: .88rem; color: var(--muted); }
-.stage-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-
-.themes { display: flex; flex-wrap: wrap; gap: 6px; }
-.themes button {
-  min-height: 34px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font: 500 .84rem/1 var(--sans);
-  cursor: pointer;
-}
-
-.themes button[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
+.stage { 
+  margin-top: clamp(28px, 4vw, 48px); 
+  padding: 20px 35px; 
+  border-radius: 12px; border: 1px solid var(--line); 
+   background: var(--a-bg) / 0.9;
 }
 
 /* App Mock container */
@@ -472,14 +455,27 @@ section[id] { scroll-margin-top: 76px; }
   --a-font: 'Outfit';
 }
 
+/* Title bar */
 .app-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
+  gap: 10px;
+  padding: 8px 12px;
   background: var(--a-alt);
   border-bottom: 1px solid var(--a-border);
+}
+
+.app-sidebtn {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-rad);
+  background: var(--a-surface);
+  color: var(--a-text);
 }
 
 .app-brand {
@@ -487,14 +483,17 @@ section[id] { scroll-margin-top: 76px; }
   align-items: baseline;
   gap: 8px;
   white-space: nowrap;
+  flex: none;
 }
 
 .app-brand b { font-size: 15px; color: var(--a-accenttext); }
 .app-brand span { font-size: 12px; color: var(--a-muted); }
 
+.app-top-center { flex: 1; display: flex; justify-content: center; min-width: 0; }
+
 .app-search {
-  flex: 1;
-  max-width: 440px;
+  width: 100%;
+  max-width: 520px;
   min-width: 0;
   display: flex;
   align-items: center;
@@ -524,42 +523,96 @@ section[id] { scroll-margin-top: 76px; }
 }
 
 .app-search input::placeholder { color: var(--a-muted); }
+.app-search kbd {
+  flex: none;
+  font: 600 11px var(--mono);
+  color: var(--a-muted);
+  background: transparent;
+  border: 1px solid var(--a-border);
+  border-radius: 6px;
+  padding: 2px 7px;
+  box-shadow: none;
+  margin: 0;
+}
 
-.app-hud-pills {
+.seg {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-rad);
+  flex: none;
+}
+
+.seg-label { font-size: 11px; color: var(--a-muted); padding: 0 6px; }
+.seg button {
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: calc(var(--a-rad) - 2px);
+  background: transparent;
+  color: var(--a-muted);
+  font: 600 11.5px var(--a-font), sans-serif;
+  cursor: pointer;
+}
+
+.seg button[aria-pressed="true"] { background: var(--a-accent); color: var(--a-onaccent); }
+
+.hud-links {
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 12px;
   color: var(--a-muted);
+  white-space: nowrap;
+  flex: none;
 }
 
-.hud-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--a-surface);
-  border: 1px solid var(--a-border);
-}
+.hud-link { display: inline-flex; align-items: center; gap: 5px; }
+.hud-link svg { color: var(--a-muted); }
+.hud-link i { width: 8px; height: 8px; border-radius: 50%; background: var(--a-readyfg); }
 
-.hud-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--a-readyfg); }
+.winctl { display: flex; align-self: stretch; align-items: center; margin: -8px -12px -8px 0; flex: none; }
+.winctl span { width: 40px; display: flex; align-items: center; justify-content: center; color: var(--a-text); }
+.winctl .wc:hover { background: #E81123; color: #fff; }
 
-/* Switcher Panes Layout */
+/* Workspace panes */
 .app-body {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: 42px minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
   background: var(--a-border);
   gap: 1px;
 }
 
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 5px;
+  background: var(--a-alt);
+}
+
+.ri {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--a-rad);
+  color: var(--a-muted);
+}
+
+.ri.on { background: var(--a-sel); color: var(--a-accenttext); }
+
 .pane {
   background: var(--a-surface);
-  padding: 12px;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  position: relative;
 }
 
 .pane-h {
@@ -567,99 +620,264 @@ section[id] { scroll-margin-top: 76px; }
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 24px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--a-border);
   font-size: 12px;
   color: var(--a-muted);
+  flex: none;
 }
+
+.ph-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ph-cap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-r { display: flex; align-items: center; gap: 6px; flex: none; }
 
 .tag {
   display: inline-block;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: .06em;
-  padding: 2px 7px;
-  border-radius: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
   white-space: nowrap;
 }
 
 .tag-live { background: var(--a-live); color: var(--a-onlive); }
 .tag-prev { background: var(--a-nextbg); color: var(--a-nextfg); }
 
-.list { display: flex; flex-direction: column; gap: 4px; }
-.res, .part {
+.iconbtn {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  color: var(--a-muted);
+  flex: none;
+}
+
+.iconbtn.del { color: var(--a-live); }
+.iconbtn.live-ic { color: var(--a-readyfg); }
+
+.fscale {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--a-border);
+  border-radius: 6px;
+  background: var(--a-alt);
+  height: 24px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.fscale b { font-size: 11px; color: var(--a-muted); padding: 0 3px; }
+.fscale b.acc { color: var(--a-accenttext); }
+.fscale span { min-width: 32px; text-align: center; color: var(--a-text); }
+
+.ghost-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--a-border);
+  border-radius: 6px;
+  background: var(--a-alt);
+  color: var(--a-muted);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Songs library panel */
+.lib-h { gap: 6px; }
+.lib-t { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--a-text); }
+.lib-t svg { color: var(--a-accenttext); }
+.lib-t span { font-size: 11px; color: var(--a-muted); font-weight: 400; }
+.lib-tools { display: flex; gap: 4px; }
+.lib-tools span {
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  border: 1px solid var(--a-border);
+  border-radius: 6px;
+  background: var(--a-alt);
+  color: var(--a-text);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lib-tools .acc { border: 0; background: var(--a-accent); color: var(--a-onaccent); font-weight: 700; }
+
+.lib-filter { padding: 8px 10px; border-bottom: 1px solid var(--a-border); flex: none; }
+.lib-filter input {
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--a-strong);
+  border-radius: var(--a-rad);
+  background: var(--a-bg);
+  color: var(--a-text);
+  font: inherit;
+  font-size: 12px;
+  box-sizing: border-box;
+  outline: 0;
+}
+
+.lib-filter input:focus { border-color: var(--a-accent); }
+.lib-filter input::placeholder { color: var(--a-muted); }
+
+.list { display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; overflow-y: auto; min-height: 0; }
+.list.parts { flex: 1; }
+.list.results { flex: none; max-height: 200px; }
+
+.res {
   display: flex;
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 6px 8px;
-  border: 1px solid transparent;
+  padding: 8px 10px;
+  border: 1px solid var(--a-border);
   border-radius: var(--a-rad);
-  background: transparent;
+  background: var(--a-surface);
   text-align: left;
   cursor: pointer;
   color: inherit;
   font: inherit;
 }
 
-.res:hover, .part:hover { background: var(--a-sel); }
-.res[aria-pressed="true"] { background: var(--a-sel); border-color: var(--a-accent); }
+.res:hover { border-color: var(--a-accent); }
+.res[aria-pressed="true"] { border-color: var(--a-accent); background: var(--a-sel); }
 
-.res .b {
-  flex: none;
-  width: 22px;
+.res .mi { flex: none; color: var(--a-muted); display: flex; }
+.res .w { min-width: 0; flex: 1; }
+.res .t { display: block; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.res .s { display: block; font-size: 11px; color: var(--a-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.res .meta { display: flex; align-items: center; gap: 6px; flex: none; font-size: 11px; color: var(--a-muted); }
+.res .kc { font-weight: 600; padding: 2px 5px; border-radius: 4px; background: var(--a-alt); color: var(--a-text); }
+.res .pc { font-weight: 700; padding: 2px 6px; border-radius: 6px; background: var(--a-alt); color: var(--a-accenttext); }
+.res[aria-pressed="true"] .pc { background: var(--a-accent); color: var(--a-onaccent); }
+
+.empty { font-size: 12px; color: var(--a-muted); padding: 10px 12px; }
+
+/* Selected song detail */
+.song { border-top: 1px solid var(--a-border); background: var(--a-alt); flex: none; }
+.song-h { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px 4px; }
+.song-meta { min-width: 0; flex: 1; }
+.song-meta b { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.song-meta span { display: block; font-size: 11px; color: var(--a-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.song-tools { display: flex; align-items: center; gap: 4px; flex: none; }
+.song-tools .iconbtn { border: 1px solid var(--a-strong); }
+.song-tr { display: flex; align-items: center; gap: 6px; padding: 2px 10px 8px; font-size: 11px; color: var(--a-muted); }
+.song-tr b { min-width: 24px; text-align: center; color: var(--a-text); }
+.tstep {
   height: 22px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--a-strong);
+  border-radius: var(--a-rad);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--a-text);
+}
+.song-arr {
   display: flex;
   align-items: center;
-  justify-content: center;
-  border-radius: 5px;
-  background: var(--a-alt);
-  color: var(--a-accenttext);
-  font-size: 10.5px;
-  font-weight: 700;
-}
-
-.res .t { display: block; font-size: 12.5px; font-weight: 600; }
-.res .s { display: block; font-size: 11px; color: var(--a-muted); }
-
-.sec-label {
+  gap: 6px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--a-border);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .06em;
   color: var(--a-muted);
-  text-transform: uppercase;
 }
-
-.part { align-items: flex-start; border-color: var(--a-border); }
-.part .l {
-  flex: none;
-  min-width: 44px;
-  text-align: center;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 4px;
-  border-radius: 5px;
-  background: var(--a-alt);
-  color: var(--a-accenttext);
-}
-
-.part .chord { font-family: var(--mono); color: var(--a-nextfg); font-size: 10.5px; font-weight: 600; display: block; }
-.part .x {
+.arr-sel {
   flex: 1;
-  min-width: 0;
-  font-size: 12px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  border: 1px solid var(--a-border);
+  border-radius: 6px;
+  background: var(--a-surface);
   color: var(--a-text);
-  white-space: pre-line;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+}
+
+/* Part cards */
+.part {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-rad);
+  background: var(--a-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-align: left;
 }
 
 .part.is-live { border-color: var(--a-live); }
-.part.is-prev { border-color: var(--a-nextfg); background: var(--a-sel); }
+.part.is-prev { border-color: var(--a-nextfg); }
+.part.is-live, .part.is-prev { background: var(--a-sel); }
+.part .ph { display: flex; align-items: center; gap: 6px; }
+.part .l {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--a-alt);
+  color: var(--a-accenttext);
+}
+.part .st { font-size: 10px; font-weight: 700; padding: 2px 5px; border-radius: 4px; }
+.part .st.live { background: var(--a-live); color: var(--a-onlive); }
+.part .st.prev { background: var(--a-nextbg); color: var(--a-nextfg); }
+.part .pb { margin-left: auto; display: flex; gap: 4px; }
+.pv-btn, .lv-btn {
+  height: 24px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: var(--a-rad);
+  font: 600 11px var(--a-font), sans-serif;
+  cursor: pointer;
+}
+.pv-btn { border: 1px solid var(--a-strong); background: transparent; color: var(--a-text); }
+.lv-btn { border: 0; background: var(--a-live); color: var(--a-onlive); font-weight: 700; }
+.part .x {
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: pre-line;
+  color: var(--a-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.hint-sm { font-size: 11px; color: var(--a-muted); padding: 0 12px 8px; margin: 0; }
 
-/* Slide Box */
+/* Slide panes */
+.slide-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  position: relative;
+}
+
 .slide {
+  width: 100%;
+  max-width: 620px;
   aspect-ratio: 16/9;
   container-type: inline-size;
   border-radius: calc(var(--a-rad) - 2px);
@@ -674,12 +892,12 @@ section[id] { scroll-margin-top: 76px; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3cqw;
-  padding: 7cqw;
+  gap: 2cqw;
+  padding: 5cqw 5cqw 8cqw;
   text-align: center;
   color: #FFFFFF;
-  font-size: 5cqw;
-  line-height: 1.35;
+  font-size: 4.6cqw;
+  line-height: 1.3;
   font-weight: 500;
   text-shadow: 0 1px 3px rgba(0,0,0,.6);
   position: relative;
@@ -687,94 +905,53 @@ section[id] { scroll-margin-top: 76px; }
 }
 
 .slide-in div { white-space: pre-line; }
-.slide-in small { font-size: .72em; opacity: .88; font-family: var(--mono); }
-#liveSlide { outline: 2px solid var(--a-live); }
-
-/* Confidence Stage Display inside Live box when toggled */
-.stage-monitor-view {
-  height: 100%;
-  background: #000000;
-  color: #FFFFFF;
-  padding: 5cqw;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 2cqw;
-  text-align: left;
-  font-family: var(--mono);
-}
-
-.sm-top {
+.slide-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  font-size: 3.5cqw;
-  color: #FEC84B;
-  border-bottom: 1px solid #333;
-  padding-bottom: 1cqw;
-}
-
-.sm-now {
-  font-size: 4.8cqw;
-  font-weight: 600;
-  line-height: 1.3;
-  color: #FFFFFF;
-  padding-top: 1cqw;
-}
-
-.sm-chords {
-  color: #6CE9A6;
-  font-size: 3.8cqw;
-  letter-spacing: .08em;
-  margin-bottom: 2px;
-}
-
-.sm-next {
-  font-size: 3.2cqw;
-  color: #9AA3AF;
-  border-top: 1px solid #222;
-  padding-top: 2cqw;
-  display: flex;
-  gap: 4px;
-}
-
-.sm-next span { color: #E0A458; }
-
-.cap { font-size: 11.5px; color: var(--a-muted); }
-
-/* Center Take Column */
-.take-col {
-  background: var(--a-surface);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 0 8px;
   gap: 8px;
+  padding: 2cqw 3cqw;
+  font-family: var(--mono);
+  font-size: 1.9cqw;
+  font-weight: 500;
+  color: #FFFFFF;
+  z-index: 3;
+  background: linear-gradient(transparent, rgba(0,0,0,.45));
 }
 
+#liveSlide { outline: 2px solid var(--a-live); }
+
+/* TAKE floating on the Preview/Live boundary */
 .take {
-  min-width: 78px;
-  min-height: 52px;
+  position: absolute;
+  top: 50%;
+  right: -32px;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 62px;
+  min-height: 46px;
   border: 0;
   border-radius: var(--a-radb);
   background: var(--a-live);
   color: var(--a-onlive) !important;
-  font-size: 12.5px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: .08em;
+  letter-spacing: .06em;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
-  padding: 6px 12px;
-  box-shadow: 0 4px 12px rgba(180,35,24,.35);
-  transition: transform .08s ease, filter .15s ease;
+  padding: 6px 8px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.35);
+  transition: filter .15s ease;
 }
 
-.take:hover { filter: brightness(1.12); transform: scale(1.02); }
-.take:active { transform: scale(0.97); }
+.take:hover { filter: brightness(1.12); }
 .take small {
   font-size: 9px;
   font-weight: 600;
@@ -785,72 +962,142 @@ section[id] { scroll-margin-top: 76px; }
   border-radius: 4px;
 }
 
-/* Panic Toggles above Live pane */
-.panic-bar {
+.pv-tools { display: flex; justify-content: center; flex: none; padding-bottom: 8px; }
+
+/* Live song shortcut chips */
+.chips {
   display: flex;
-  gap: 4px;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  min-height: 34px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--a-border);
+  flex: none;
 }
 
-.panic-btn {
-  flex: 1;
-  padding: 3px 6px;
-  font: 700 10.5px/1 var(--mono);
-  background: var(--a-alt);
-  color: var(--a-muted);
-  border: 1px solid var(--a-border);
-  border-radius: 4px;
-  cursor: pointer;
-  text-align: center;
-}
-
-.panic-btn:hover { color: var(--a-text); border-color: var(--a-strong); }
-.panic-btn[data-active="true"] { background: var(--a-live); color: #fff; border-color: var(--a-live); }
-
-/* Stage Monitor Mode Toggle */
-.out-toggle {
+.chip {
+  height: 26px;
+  flex: none;
+  padding: 0 8px;
   display: inline-flex;
-  border: 1px solid var(--a-border);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.out-toggle button {
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--a-strong);
+  border-radius: var(--a-rad);
   background: var(--a-alt);
-  border: 0;
-  color: var(--a-muted);
-  font: 600 10px/1.2 var(--mono);
-  padding: 3px 6px;
+  color: var(--a-text);
+  font: 600 11px var(--a-font), sans-serif;
   cursor: pointer;
 }
 
-.out-toggle button[aria-pressed="true"] {
-  background: var(--a-accent);
-  color: var(--a-onaccent);
+.chip kbd {
+  font: inherit;
+  font-weight: 800;
+  box-shadow: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
 }
 
-/* Scheduler Ribbon */
-.ribbon-box {
-  padding: 12px 14px 10px;
+.chip.on { border-color: var(--a-live); background: var(--a-live); color: var(--a-onlive); }
+
+/* Live controls under the projector slide */
+.live-ctl { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; flex: none; padding-bottom: 10px; }
+.ctl {
+  height: 30px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--a-strong);
+  border-radius: var(--a-radb);
+  background: transparent;
+  color: var(--a-text);
+  font: 600 12px var(--a-font), sans-serif;
+  cursor: pointer;
+}
+
+.ctl.primary { border: 0; background: var(--a-accent); color: var(--a-onaccent); font-weight: 700; }
+.ctl[data-active="true"] { border-color: var(--a-live); background: var(--a-live); color: var(--a-onlive); }
+
+/* Service bar + Scheduler */
+.svc-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  min-height: 36px;
   background: var(--a-surface);
   border-top: 1px solid var(--a-border);
+  font-size: 12px;
+  flex: none;
+  flex-wrap: wrap;
 }
 
-.ribbon-h {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+.svc-label { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--a-muted); }
+.svc-chip {
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--a-accent);
+  border-radius: 6px;
+  background: var(--a-sel);
+  font-weight: 700;
+  max-width: 320px;
+}
+
+.svc-chip svg { flex: none; color: var(--a-accenttext); }
+.svc-chip .dim { color: var(--a-muted); font-weight: 600; font-size: 11px; flex: none; }
+.svc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--a-border);
+  border-radius: 6px;
+  background: var(--a-alt);
+  color: var(--a-muted);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+button.svc-btn { cursor: pointer; }
+.svc-btn.acc { color: var(--a-accenttext); }
+.svc-right { margin-left: auto; display: flex; gap: 6px; }
+
+.sched { background: var(--a-surface); border-top: 1px solid var(--a-border); flex: none; }
+.sched-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  min-height: 38px;
+  border-bottom: 1px solid var(--a-border);
   font-size: 12px;
   color: var(--a-muted);
-  margin-bottom: 8px;
+  flex-wrap: wrap;
 }
 
-.ribbon-h b { color: var(--a-readyfg); font-weight: 600; }
+.sched-h > b { font-size: 14px; color: var(--a-text); }
+.sched-h .ok { border-color: var(--a-readyfg); color: var(--a-readyfg); }
+.sched-h .warn-text { border-color: var(--a-live); color: var(--a-live); }
+.sched-sum { margin-left: auto; font-size: 12px; color: var(--a-muted); }
+.sched-sum b { color: var(--a-readyfg); }
+
+.ribbon-wrap { padding: 12px 14px; }
 .ribbon {
   position: relative;
   display: flex;
   gap: 3px;
-  height: 38px;
+  height: 40px;
 }
 
 .blk {
@@ -886,19 +1133,12 @@ button.blk:hover { border-color: var(--a-accent); }
   pointer-events: none;
 }
 
-.ribbon-t {
-  display: flex;
-  justify-content: space-between;
-  font: 400 11px/1 var(--mono);
-  color: var(--a-muted);
-  margin-top: 8px;
-}
+.app[data-layout="focus"] .sched { display: none; }
 
 @media (max-width: 900px) {
   .app-body { grid-template-columns: minmax(0, 1fr); }
-  .take-col { padding: 10px; }
-  .take { width: 100%; flex-direction: row; gap: 10px; }
-  .app-hud-pills { display: none; }
+  .rail, .hud-links, .winctl { display: none; }
+  .take { right: 10px; top: auto; bottom: -8px; transform: none; }
 }
 
 /* Features Grid */
@@ -967,7 +1207,8 @@ button.blk:hover { border-color: var(--a-accent); }
 .kbd-table th, .kbd-table td {
   text-align: left;
   padding: 12px 14px;
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  vertical-align: top;
 }
 
 .kbd-table th {
@@ -990,77 +1231,7 @@ kbd {
   margin-right: 4px;
 }
 
-/* Theme Cards */
-.tcards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.tcard { display: grid; gap: 14px; }
-.sw {
-  height: 132px;
-  border-radius: 12px;
-  padding: 12px;
-  display: grid;
-  grid-template-columns: 34px 1fr;
-  gap: 8px;
-  border: 1px solid var(--line);
-}
-
-.sw i { display: block; border-radius: 6px; }
-.sw .col { display: grid; gap: 8px; grid-template-rows: auto 1fr auto; }
-.sw .bar { height: 14px; border-radius: 6px; }
-.sw .box { border-radius: 6px; }
-.sw .chip { width: 44px; height: 14px; border-radius: 7px; }
-.tcard p { color: var(--muted); font-size: .95rem; }
-@media (max-width: 760px) { .tcards { grid-template-columns: minmax(0, 1fr); } }
-
-/* Pricing */
-.pricing {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(24px, 5vw, 56px);
-  align-items: start;
-}
-
-.plan {
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--accent);
-  border-radius: var(--radius);
-  background: var(--surface);
-  padding: 28px;
-  display: grid;
-  gap: 18px;
-}
-
-.plan .nm {
-  font: 600 .8rem/1 var(--mono);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.amount {
-  font: 500 2.6rem/1.05 var(--display);
-  letter-spacing: -.01em;
-}
-
-.amount.pending { font-size: 1.7rem; }
-.plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-.plan li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; font-size: .95rem; }
-.plan li svg { color: var(--ok); margin-top: 3px; }
-
-.vt { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
-caption { text-align: left; font-family: var(--display); font-size: 1.35rem; padding-bottom: 12px; }
-th, td { text-align: left; padding: 14px 12px 14px 0; border-top: 1px solid var(--line); vertical-align: top; }
-th { font: 500 .75rem/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-td.mono { font-family: var(--mono); }
-.cost-free { color: var(--ok); font-weight: 600; }
-.cost-paid { color: var(--warn); font-weight: 600; }
 .fine { font-size: .88rem; color: var(--muted); margin-top: 12px; }
-@media (max-width: 860px) { .pricing { grid-template-columns: minmax(0, 1fr); } }
 
 /* Request Form */
 .req {
@@ -1227,8 +1398,6 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
     <nav class="nav" aria-label="Main navigation">
       <a class="link" href="#how" data-i18n="nav_how">How it works</a>
       <a class="link" href="#features" data-i18n="nav_features">Features</a>
-      <a class="link" href="#themes" data-i18n="nav_themes">Themes</a>
-      <a class="link" href="#pricing" data-i18n="nav_pricing">Pricing</a>
       <a class="link" href="#faq" data-i18n="nav_faq">FAQ</a>
       <div class="lang-toggle" role="group" aria-label="Language / Langue">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -1247,7 +1416,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
     <div class="hero-copy">
       <p class="eyebrow">Kairos &middot; <span lang="el">καιρός</span> &middot; <span data-i18n="hero_eyebrow">The appointed time</span></p>
       <h1 data-i18n="hero_title">Nothing reaches the screen by accident.</h1>
-      <p class="lede" data-i18n="hero_lede">Kairos is presentation software for church services. Plan the running order, search songs and scripture with no internet, check every slide privately, then take it live yourself. Runs on Windows and macOS, and you pay once.</p>
+      <p class="lede"><span data-i18n="hero_lede">Kairos is presentation software for church services. Plan the running order, search songs and scripture with no internet, check every slide privately, then take it live yourself. Runs on Windows and macOS —</span> <mark data-i18n="hero_free">100% free, by request.</mark></p>
 
       <div class="hero-actions">
         <a class="btn btn-primary" href="#request" data-i18n="btn_request">Request access</a>
@@ -1271,6 +1440,14 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"></path></svg>
           <span data-i18n="pill_remote">Phone remote over Wi-Fi</span>
         </span>
+        <span class="spec-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span data-i18n="pill_free">100% free</span>
+        </span>
+        <span class="spec-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span data-i18n="pill_pd">Public-domain Bibles built in</span>
+        </span>
       </div>
     </div>
   </div>
@@ -1282,109 +1459,149 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
     <div class="head">
       <p class="eyebrow"><span data-i18n="ws_eyebrow">01 / The workspace</span></p>
       <h2 data-i18n="ws_title">Try the switcher before you commit</h2>
-      <p class="lede" data-i18n="ws_lede">A working sample of the Sunday workflow. Search the library, click a section to stage it, then press Take. Click the workspace once and the keyboard works too: Space takes, B blacks out, C clears the words, L shows the logo.</p>
+      <p class="lede" data-i18n="ws_lede">A working sample of the Sunday workflow. Search the library, click a section to stage it, then press Take. Click the workspace once and the keyboard works too: Space takes, B blacks out, C clears the words, L shows the logo, 0 finds the chorus.</p>
     </div>
 
     <div class="stage">
-      <div class="stage-bar">
-        <p class="eyebrow" data-i18n="ws_theme_label">Operator theme</p>
-        <div class="stage-controls">
-          <div class="themes" role="group" aria-label="App theme">
-            <button type="button" data-theme-btn="sanctuary" aria-pressed="true">Sanctuary Dark</button>
-            <button type="button" data-theme-btn="slate" aria-pressed="false">Cool Slate</button>
-            <button type="button" data-theme-btn="bold" aria-pressed="false">Ministry Bold</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="app" id="app" data-app="sanctuary">
+      <div class="app" id="app" data-app="sanctuary" data-layout="focus">
+        <!-- Title bar -->
         <div class="app-top">
-          <div class="app-brand"><b>Kairos</b><span>Sunday Morning Service</span></div>
-          <label class="app-search">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-            <span class="sr">Search songs and verses</span>
-            <input id="appSearch" type="text" placeholder="Search songs and verses (try: holy, john, anchor)" autocomplete="off">
-          </label>
-          <div class="app-hud-pills">
-            <span class="hud-pill"><i></i>Projector: Display 2 (1080p)</span>
-            <span class="hud-pill">Stage: Display 3</span>
-            <span class="hud-pill">LAN Remote: KRS-4892</span>
+          <span class="app-sidebtn" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></span>
+          <div class="app-brand"><b>Kairos</b><span>Sunday Service</span></div>
+          <div class="app-top-center">
+            <label class="app-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+              <span class="sr">Search songs, verses and media</span>
+              <input id="appSearch" style="display: no;" type="text" placeholder="Search songs, verses, media&hellip;" autocomplete="off">
+              <kbd>Ctrl Space</kbd>
+            </label>
+          </div>
+          <div class="seg" role="group" aria-label="Layout preset">
+            <span class="seg-label">Layout</span>
+            <button type="button" data-layout-btn="run" aria-pressed="false">Run</button>
+            <button type="button" data-layout-btn="plan" aria-pressed="false">Plan</button>
+            <button type="button" data-layout-btn="focus" aria-pressed="true">Focus</button>
+          </div>
+          <div class="seg" role="group" aria-label="App theme">
+            <button type="button" data-theme-btn="sanctuary" aria-pressed="true">Sanctuary</button>
+            <button type="button" data-theme-btn="slate" aria-pressed="false">Slate</button>
+            <button type="button" data-theme-btn="bold" aria-pressed="false">Bold</button>
+          </div>
+          <div class="hud-links" aria-hidden="true">
+            <span class="hud-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><i></i>Projector</span>
+            <span class="hud-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><i></i>Presenter</span>
+            <span class="hud-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg><i></i>Remote</span>
+          </div>
+          <div class="winctl" aria-hidden="true">
+            <span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 6h10"/></svg></span>
+            <span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1.5" y="1.5" width="9" height="9"/></svg></span>
+            <span class="wc"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 1l10 10M11 1L1 11"/></svg></span>
           </div>
         </div>
 
         <div class="app-body">
-          <!-- Search & Library Panel -->
-          <section class="pane" aria-label="Search and parts panel">
-            <div class="pane-h"><b class="sec-label">Library</b><span>Never touches Live</span></div>
-            <div class="list" id="results"></div>
-            <div class="pane-h" style="margin-top:6px"><b class="sec-label" id="partsKind">Sections</b><span id="partsTitle"></span></div>
-            <div class="list" id="parts"></div>
+          <!-- Nav rail -->
+          <nav class="rail" aria-hidden="true">
+            <span class="ri on"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+            <span class="ri"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+            <span class="ri"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
+            <span class="ri"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <span class="ri"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span>
+          </nav>
+
+          <!-- Songs panel -->
+          <section class="pane" aria-label="Songs library">
+            <div class="pane-h lib-h">
+              <b class="lib-t"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Songs <span id="libCount">(0)</span></b>
+              <div class="lib-tools" aria-hidden="true"><span>Dedupe</span><span class="acc">Add</span><span>Import</span></div>
+            </div>
+            <div class="lib-filter">
+              <input id="songFilter" type="text" placeholder="Filter songs (title, lyrics, author)&hellip;" autocomplete="off" aria-label="Filter songs">
+            </div>
+            <div class="list results" id="results"></div>
+            <div class="song">
+              <div class="song-h">
+                <div class="song-meta"><b id="songTitle"></b><span id="songSub"></span></div>
+                <div class="song-tools" aria-hidden="true">
+                  <span class="iconbtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></span>
+                  <span class="iconbtn del"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></span>
+                  <span class="ghost-sm">+ Schedule</span>
+                </div>
+              </div>
+              <div class="song-tr" aria-hidden="true"><span>Transpose:</span><span class="tstep">&minus;1</span><b>0</b><span class="tstep">+1</span></div>
+              <div class="song-arr" aria-hidden="true"><span>Arrangement:</span><span class="arr-sel">Default</span></div>
+            </div>
+            <div class="list parts" id="parts"></div>
+            <p class="hint-sm">Click a section to stage in Preview &middot; Double-click to go live immediately</p>
           </section>
 
-          <!-- Staged Slide Preview -->
+          <!-- Staged slide preview -->
           <section class="pane" aria-label="Preview">
             <div class="pane-h">
-              <span class="tag tag-prev">PREVIEW</span>
-              <span>Staged &middot; Private</span>
+              <div class="ph-l"><span class="tag tag-prev">PREVIEW</span><span class="ph-cap" id="prevCap"></span></div>
+              <span class="iconbtn" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span>
             </div>
-            <div class="slide" id="prevSlide">
-              <div class="slide-in"><div></div><small></small></div>
+            <div class="slide-wrap">
+              <div class="slide" id="prevSlide">
+                <div class="slide-in"><div></div></div>
+                <div class="slide-foot"><span></span><span></span></div>
+              </div>
+              <div class="pv-tools" aria-hidden="true"><span class="ghost-sm">Theme &amp; Layout</span></div>
+              <button type="button" class="take" id="take" title="Swap Preview with Live (Shortcut: Space)">
+                <span>&rarr;| TAKE</span>
+                <small>Space</small>
+              </button>
             </div>
-            <p class="cap" id="prevCap"></p>
           </section>
 
-          <!-- Take Action Column -->
-          <div class="take-col">
-            <button type="button" class="take" id="take" title="Swap Preview with Live (Shortcut: Space)">
-              <span>TAKE</span>
-              <small>Spacebar</small>
-            </button>
-          </div>
-
-          <!-- Live Output Panel -->
+          <!-- Live output -->
           <section class="pane" aria-label="Live output">
             <div class="pane-h">
-              <div style="display:flex;align-items:center;gap:6px">
-                <span class="tag tag-live" id="liveTag">LIVE</span>
-                <div class="panic-bar" role="group" aria-label="Panic controls">
-                  <button type="button" class="panic-btn" id="panicBlack" title="Shortcut: B">B: Black</button>
-                  <button type="button" class="panic-btn" id="panicClear" title="Shortcut: C">C: Clear</button>
-                  <button type="button" class="panic-btn" id="panicLogo" title="Shortcut: L">L: Logo</button>
-                </div>
-              </div>
-              <div class="out-toggle" role="group" aria-label="Output view mode">
-                <button type="button" id="btnModeAudience" aria-pressed="true" title="Sanctuary Projector View">Projector</button>
-                <button type="button" id="btnModeStage" aria-pressed="false" title="Confidence Stage Monitor View">Stage View</button>
+              <div class="ph-l"><span class="tag tag-live">LIVE</span><span class="ph-cap" id="liveCap"></span></div>
+              <div class="ph-r" aria-hidden="true">
+                <span class="fscale"><b>A&minus;</b><span>100%</span><b class="acc">A+</b></span>
+                <span class="ghost-sm">Fade</span>
+                <span class="iconbtn live-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span>
               </div>
             </div>
-
-            <div class="slide" id="liveSlide">
-              <div class="slide-in" id="liveSlideInner"><div></div><small></small></div>
-              <div class="stage-monitor-view" id="liveStageView" hidden>
-                <div class="sm-top"><span>STAGE CONFIDENCE</span><span id="smClock">10:24 AM</span></div>
-                <div class="sm-now">
-                  <div class="sm-chords" id="smChords">G &middot; C &middot; Em &middot; D</div>
-                  <div id="smCurrent">We lift our voices to the morning light<br>Every heart awake to sing</div>
-                </div>
-                <div class="sm-next">Next: <span id="smNextText">Holy, holy, You are near (Chorus)</span></div>
+            <div class="chips" id="chips"></div>
+            <div class="slide-wrap">
+              <div class="slide" id="liveSlide">
+                <div class="slide-in"><div></div></div>
+                <div class="slide-foot"><span></span><span></span></div>
+              </div>
+              <div class="live-ctl">
+                <button type="button" class="ctl" id="btnPrev" title="Shortcut: &larr;">&#9198; Prev</button>
+                <button type="button" class="ctl primary" id="btnNext" title="Shortcut: &rarr;">Next &#9197;</button>
+                <button type="button" class="ctl" id="panicBlack" title="Shortcut: B">Blackout</button>
               </div>
             </div>
-            <p class="cap" id="liveCap"></p>
           </section>
         </div>
 
-        <!-- Proportional Scheduler Ribbon -->
-        <div class="ribbon-box">
-          <div class="ribbon-h">
-            <b class="sec-label" style="color:var(--a-text)">Schedule</b>
-            <span id="planInfo"></span>
+        <!-- Service bar -->
+        <div class="svc-bar">
+          <span class="svc-label">SERVICE</span>
+          <span class="svc-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><b>Sunday Service</b><span class="dim">2026-10-18</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+          <span class="svc-btn acc">+ New Service</span>
+          <span class="svc-btn">Edit</span>
+          <span class="svc-right">
+            <span class="svc-btn">Service Types</span>
+            <button type="button" class="svc-btn" id="schedToggle">Maximize</button>
+          </span>
+        </div>
+
+        <!-- Scheduler -->
+        <div class="sched" id="sched">
+          <div class="sched-h">
+            <b>Scheduler</b>
+            <span class="svc-btn">Templates</span>
+            <span class="svc-btn">Duplicate Last Sunday</span>
+            <span class="svc-btn ok">Preflight</span>
+            <span class="svc-btn warn-text">Reset</span>
+            <span class="sched-sum" id="planInfo"></span>
           </div>
-          <div class="ribbon" id="ribbon"></div>
-          <div class="ribbon-t">
-            <span>10:00 AM (Service Start)</span>
-            <span>Blocks drawn proportionally to planned minutes</span>
-            <span id="endsAt"></span>
-          </div>
+          <div class="ribbon-wrap"><div class="ribbon" id="ribbon"></div></div>
         </div>
       </div>
       <p class="sr" id="status" role="status" aria-live="polite"></p>
@@ -1438,7 +1655,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
         </div>
         <div>
           <h3 data-i18n="f4_t">Songs and scripture, entirely offline</h3>
-          <p data-i18n="f4_b">1,696 worship songs and the full King James Bible, searchable by any line of text with no internet. Import ChordPro or plain-text lyrics and Kairos finds the duplicates in your library.</p>
+          <p data-i18n="f4_b">A 1,696-song book of choruses and hymns plus six Bible translations — King James, World English, Darby and Louis Segond in the public domain — all searchable by any line of text with no internet. Import ChordPro or plain-text lyrics and Kairos finds the duplicates in your library.</p>
         </div>
       </article>
 
@@ -1538,183 +1755,84 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
                 <td data-i18n="k1_b">Swaps Preview with Live.</td>
               </tr>
               <tr>
+                <td><kbd>&larr;</kbd> / <kbd>&rarr;</kbd></td>
+                <td><strong data-i18n="k2_a">Step live</strong></td>
+                <td data-i18n="k2_b">Steps the live slide back or forward.</td>
+              </tr>
+              <tr>
                 <td><kbd>0</kbd></td>
-                <td><strong data-i18n="k2_a">Chorus</strong></td>
-                <td data-i18n="k2_b">Stages the chorus of the live song.</td>
+                <td><strong data-i18n="k3_a">Chorus</strong></td>
+                <td data-i18n="k3_b">Jumps the live song straight to its chorus.</td>
               </tr>
               <tr>
                 <td><kbd>1</kbd> &ndash; <kbd>9</kbd></td>
-                <td><strong data-i18n="k3_a">Verse 1&ndash;9</strong></td>
-                <td data-i18n="k3_b">Jumps to the matching numbered verse.</td>
+                <td><strong data-i18n="k4_a">Verses 1&ndash;9</strong></td>
+                <td data-i18n="k4_b">Jumps the live song to the matching numbered verse.</td>
               </tr>
               <tr>
-                <td><kbd>&larr;</kbd> / <kbd>&rarr;</kbd></td>
-                <td><strong data-i18n="k4_a">Step slides</strong></td>
-                <td data-i18n="k4_b">Moves back or forward through the arrangement or passage.</td>
+                <td><kbd>Ctrl</kbd>/<kbd>&#8984;</kbd> + <kbd>Space</kbd></td>
+                <td><strong data-i18n="k5_a">Global search</strong></td>
+                <td data-i18n="k5_b">Opens the quick palette over songs, scripture and actions.</td>
               </tr>
               <tr>
-                <td><kbd>Ctrl + K</kbd></td>
-                <td><strong data-i18n="k5_a">QuickFind</strong></td>
-                <td data-i18n="k5_b">Opens search over all songs and scripture.</td>
+                <td><kbd>&uarr;</kbd> / <kbd>&darr;</kbd></td>
+                <td><strong data-i18n="k6_a">Navigate</strong></td>
+                <td data-i18n="k6_b">In the palette, moves through results and quick actions.</td>
               </tr>
               <tr>
                 <td><kbd>Enter</kbd></td>
-                <td><strong data-i18n="k6_a">Stage</strong></td>
-                <td data-i18n="k6_b">In QuickFind, loads the item into Preview without projecting.</td>
+                <td><strong data-i18n="k7_a">Stage</strong></td>
+                <td data-i18n="k7_b">In search, loads the highlighted item into Preview.</td>
               </tr>
               <tr>
-                <td><kbd>Shift + Enter</kbd></td>
-                <td><strong data-i18n="k7_a">Send live</strong></td>
-                <td data-i18n="k7_b">In QuickFind, projects the item straight to Live.</td>
+                <td><kbd>Shift</kbd> + <kbd>Enter</kbd></td>
+                <td><strong data-i18n="k8_a">Send live</strong></td>
+                <td data-i18n="k8_b">In search, projects the highlighted item straight to Live.</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd>/<kbd>&#8984;</kbd> + <kbd>P</kbd></td>
+                <td><strong data-i18n="k9_a">Parallel Bible</strong></td>
+                <td data-i18n="k9_b">In search, opens the reference in parallel translations.</td>
+              </tr>
+              <tr>
+                <td><kbd>Esc</kbd></td>
+                <td><strong data-i18n="k10_a">Close</strong></td>
+                <td data-i18n="k10_b">Closes the palette, a modal or a dropdown.</td>
               </tr>
               <tr>
                 <td><kbd>B</kbd></td>
-                <td><strong data-i18n="k8_a">Blackout</strong></td>
-                <td data-i18n="k8_b">Cuts the live output to black.</td>
+                <td><strong data-i18n="k11_a">Blackout</strong></td>
+                <td data-i18n="k11_b">Cuts the live output to black.</td>
               </tr>
               <tr>
                 <td><kbd>C</kbd></td>
-                <td><strong data-i18n="k9_a">Clear text</strong></td>
-                <td data-i18n="k9_b">Clears the words, keeps the background.</td>
+                <td><strong data-i18n="k12_a">Clear text</strong></td>
+                <td data-i18n="k12_b">Clears the words, keeps the background.</td>
               </tr>
               <tr>
                 <td><kbd>L</kbd></td>
-                <td><strong data-i18n="k10_a">Logo</strong></td>
-                <td data-i18n="k10_b">Shows the church logo screen.</td>
+                <td><strong data-i18n="k13_a">Logo</strong></td>
+                <td data-i18n="k13_b">Shows the church logo screen.</td>
+              </tr>
+              <tr>
+                <td><kbd>Enter</kbd> <kbd>Enter</kbd></td>
+                <td><strong data-i18n="k14_a">Open projector</strong></td>
+                <td data-i18n="k14_b">Two quick presses open the projector window.</td>
               </tr>
               <tr>
                 <td><kbd>F</kbd></td>
-                <td><strong data-i18n="k11_a">Fullscreen</strong></td>
-                <td data-i18n="k11_b">Toggles fullscreen on the projector and stage windows.</td>
+                <td><strong data-i18n="k15_a">Fullscreen</strong></td>
+                <td data-i18n="k15_b">In the projector window, toggles fullscreen; Esc closes it.</td>
               </tr>
               <tr>
-                <td><kbd>Ctrl + Z</kbd> / <kbd>Ctrl + Y</kbd></td>
-                <td><strong data-i18n="k12_a">Undo / Redo</strong></td>
-                <td data-i18n="k12_b">Reverses or restores schedule and staging edits.</td>
+                <td><kbd>Ctrl</kbd>/<kbd>&#8984;</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd></td>
+                <td><strong data-i18n="k16_a">Undo / Redo</strong></td>
+                <td data-i18n="k16_b">Reverses or restores library and schedule edits.</td>
               </tr>
             </tbody>
           </table>
         </div>
       </details>
-    </div>
-  </div>
-</section>
-
-<!-- 04 / Themes -->
-<section class="band band-alt" id="themes">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow" data-i18n="th_eyebrow">04 / Themes</p>
-      <h2 data-i18n="th_title">Three looks for three kinds of rooms</h2>
-      <p class="lede" data-i18n="th_lede">The same workspace in three colour palettes. Switch any time without restarting.</p>
-    </div>
-    <div class="tcards">
-      <div class="tcard">
-        <div class="sw" style="background:#14161A" aria-hidden="true">
-          <i style="background:#181B20;border:1px solid #2A2F37"></i>
-          <div class="col">
-            <div class="bar" style="background:#1D2026;border:1px solid #2A2F37"></div>
-            <div class="box" style="background:#1D2026;border:1px solid #2A2F37"></div>
-            <div class="chip" style="background:#E0A458"></div>
-          </div>
-        </div>
-        <h3>Sanctuary Dark</h3>
-        <p data-i18n="tc1_b">Low glare for the sound booth, where a bright screen would wash into the room.</p>
-      </div>
-
-      <div class="tcard">
-        <div class="sw" style="background:#F4F6F8" aria-hidden="true">
-          <i style="background:#FFFFFF;border:1px solid #DDE3EA"></i>
-          <div class="col">
-            <div class="bar" style="background:#FFFFFF;border:1px solid #DDE3EA"></div>
-            <div class="box" style="background:#FFFFFF;border:1px solid #DDE3EA"></div>
-            <div class="chip" style="background:#2F5FC4"></div>
-          </div>
-        </div>
-        <h3>Cool Slate</h3>
-        <p data-i18n="tc2_b">High-contrast light mode for planning services in a sunny office.</p>
-      </div>
-
-      <div class="tcard">
-        <div class="sw" style="background:#101820" aria-hidden="true">
-          <i style="background:#16202A;border-radius:12px"></i>
-          <div class="col">
-            <div class="bar" style="background:#1A2530;border-radius:14px"></div>
-            <div class="box" style="background:#1A2530;border-radius:14px"></div>
-            <div class="chip" style="background:#2EC4B6;border-radius:999px"></div>
-          </div>
-        </div>
-        <h3>Ministry Bold</h3>
-        <p data-i18n="tc3_b">Bigger type and colour-blocked cards for youth rooms and portable rigs.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 05 / Pricing -->
-<section class="band" id="pricing">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow" data-i18n="pr_eyebrow">05 / Pricing</p>
-      <h2 data-i18n="pr_title">Pay once. Keep it.</h2>
-      <p class="lede" data-i18n="pr_lede">A one-time licence for your church. Minor updates and patches are free for the life of your version.</p>
-    </div>
-
-    <div class="pricing">
-      <div class="plan">
-        <p class="nm" data-i18n="pr_plan">Kairos licence</p>
-        <div>
-          <p class="amount pending" id="priceAmount" data-i18n="pr_price">Price set at launch</p>
-          <p class="hint" id="priceNote" data-i18n="pr_note">One-time payment &middot; multi-computer church licence</p>
-        </div>
-        <ul>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
-            <span data-i18n="pr_li1">One payment. No monthly or annual fees.</span>
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
-            <span data-i18n="pr_li2">Runs on the booth computer and the office laptop.</span>
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
-            <span data-i18n="pr_li3">Every minor and patch update is free.</span>
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
-            <span data-i18n="pr_li4">Access is by request for now — use the form below.</span>
-          </li>
-        </ul>
-        <a class="btn btn-primary" href="#request" data-i18n="nav_request">Request access</a>
-      </div>
-
-      <div class="vt">
-        <table>
-          <caption data-i18n="upt_cap">How updates are priced</caption>
-          <thead><tr><th scope="col" data-i18n="upt_h1">Update</th><th scope="col" data-i18n="upt_h2">Example</th><th scope="col" data-i18n="upt_h3">What changes</th><th scope="col" data-i18n="upt_h4">Cost</th></tr></thead>
-          <tbody>
-            <tr>
-              <th scope="row" style="text-transform:none;letter-spacing:0;font:600 1rem var(--sans);color:var(--ink)" data-i18n="upt_patch">Patch</th>
-              <td class="mono">1.0.1</td>
-              <td data-i18n="upt_patch_b">Bug fixes and stability</td>
-              <td class="cost-free" data-i18n="upt_free">Free</td>
-            </tr>
-            <tr>
-              <th scope="row" style="text-transform:none;letter-spacing:0;font:600 1rem var(--sans);color:var(--ink)" data-i18n="upt_minor">Minor</th>
-              <td class="mono">1.1</td>
-              <td data-i18n="upt_minor_b">New features and Bible translations</td>
-              <td class="cost-free" data-i18n="upt_free2">Free</td>
-            </tr>
-            <tr>
-              <th scope="row" style="text-transform:none;letter-spacing:0;font:600 1rem var(--sans);color:var(--ink)" data-i18n="upt_major">Major</th>
-              <td class="mono">2.0</td>
-              <td data-i18n="upt_major_b">A new generation of Kairos</td>
-              <td class="cost-paid" id="majorCost" data-i18n="upt_major_c">Discounted upgrade</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="fine" data-i18n="upt_fine">Existing licence holders receive a substantial discount on major upgrades.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -1726,7 +1844,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
       <div class="head" style="margin-bottom:28px">
         <p class="eyebrow" data-i18n="rq_eyebrow">Request access</p>
         <h2 data-i18n="rq_title">Tell us about your church</h2>
-        <p class="lede" data-i18n="rq_lede">Kairos is distributed directly to churches for now. Tell us about your team and setup and we will send the installer and activation steps.</p>
+        <p class="lede" data-i18n="rq_lede">Kairos is completely free and distributed by request for now. Tell us about your team and setup and we will send the installer and first-run steps.</p>
       </div>
 
       <form id="reqForm" novalidate aria-label="Request access to Kairos">
@@ -1794,7 +1912,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
           <span class="n">1</span>
           <div>
             <b data-i18n="next1_t">We reply personally</b>
-            <span data-i18n="next1_b">You get the installer for your system and an activation key.</span>
+            <span data-i18n="next1_b">You get the installer for your system and the setup steps — no licence key needed.</span>
           </div>
         </li>
         <li>
@@ -1817,11 +1935,11 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
   </div>
 </section>
 
-<!-- 06 / FAQ -->
+<!-- 04 / FAQ -->
 <section class="band" id="faq">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow" data-i18n="fa_eyebrow">06 / FAQ</p>
+      <p class="eyebrow" data-i18n="fa_eyebrow">04 / FAQ</p>
       <h2 data-i18n="fa_title">Common questions before you switch</h2>
     </div>
     <div class="faq">
@@ -1854,8 +1972,12 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
         <p data-i18n="q7_b">Windows 10/11 and macOS, Apple Silicon and Intel. A Linux build follows later.</p>
       </details>
       <details>
-        <summary data-i18n="q8_t">Is it a subscription?</summary>
-        <p data-i18n="q8_b">No. You pay once for the licence, and minor updates and patches are free.</p>
+        <summary data-i18n="q8_t">Is it really free?</summary>
+        <p data-i18n="q8_b">Yes — Kairos is completely free, for everyone. There is no subscription, no licence fee and no seat limit; access is simply by request for now.</p>
+      </details>
+      <details>
+        <summary data-i18n="q9_t">Are the bundled texts legal to project?</summary>
+        <p data-i18n="q9_b">The King James, World English, Darby and Louis Segond Bibles ship in the public domain — free to display, copy and reuse. Amplified and ESV texts are included for churches that hold those licences; check your terms before projecting them.</p>
       </details>
     </div>
   </div>
@@ -1879,8 +2001,6 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
         <li><a href="#workspace" data-i18n="ft_ws">The workspace</a></li>
         <li><a href="#features" data-i18n="nav_features">Features</a></li>
         <li><a href="#how" data-i18n="nav_how">How it works</a></li>
-        <li><a href="#themes" data-i18n="nav_themes">Themes</a></li>
-        <li><a href="#pricing" data-i18n="nav_pricing">Pricing</a></li>
         <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
         <li><a href="#request" data-i18n="nav_request">Request access</a></li>
       </ul>
@@ -1895,9 +2015,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
 
   /* ---- Configuration variables ---- */
   var CONFIG = {
-    contactEmail: 'nmbuyi@proton.me',      // Email shown next to request form
-    price: '',             // Display price e.g. "$149" (empty defaults to "Price set at launch")
-    majorUpgradePrice: ''  // Major version discount price e.g. "$69"
+    contactEmail: 'nmbuyi@proton.me'      // Email shown next to request form
   };
 
   function $(id) { return document.getElementById(id); }
@@ -1911,21 +2029,22 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
   /* ---- Language (EN/FR) ---- */
   var STRINGS = {
     en: {
-      nav_how: 'How it works', nav_features: 'Features', nav_themes: 'Themes', nav_pricing: 'Pricing', nav_faq: 'FAQ', nav_request: 'Request access',
+      nav_how: 'How it works', nav_features: 'Features', nav_faq: 'FAQ', nav_request: 'Request access',
       hero_eyebrow: 'The appointed time',
       hero_title: 'Nothing reaches the screen by accident.',
-      hero_lede: 'Kairos is presentation software for church services. Plan the running order, search songs and scripture with no internet, check every slide privately, then take it live yourself. Runs on Windows and macOS, and you pay once.',
+      hero_lede: 'Kairos is presentation software for church services. Plan the running order, search songs and scripture with no internet, check every slide privately, then take it live yourself. Runs on Windows and macOS —',
+      hero_free: '100% free, by request.',
       btn_request: 'Request access', btn_try: 'Try the switcher',
       pill_os: 'Windows and macOS', pill_dual: 'Projector plus stage monitor', pill_offline: 'Works with no internet', pill_remote: 'Phone remote over Wi-Fi',
+      pill_free: '100% free', pill_pd: 'Public-domain Bibles built in',
       ws_eyebrow: '01 / The workspace', ws_title: 'Try the switcher before you commit',
-      ws_lede: 'A working sample of the Sunday workflow. Search the library, click a section to stage it, then press Take. Click the workspace once and the keyboard works too: Space takes, B blacks out, C clears the words, L shows the logo.',
-      ws_theme_label: 'Operator theme',
+      ws_lede: 'A working sample of the Sunday workflow. Search the library, click a section to stage it, then press Take. Click the workspace once and the keyboard works too: Space takes, B blacks out, C clears the words, L shows the logo, 0 finds the chorus.',
       f_eyebrow: '02 / Features', f_title: 'Built for the people who run it',
       f_lede: 'Kairos is opinionated about one thing: whoever is pressing the keys should never have to explain a mistake to the congregation.',
       f1_t: 'Two outputs, one operator', f1_b: 'The sanctuary projector and the stage confidence monitor are separate windows. The room gets lyrics; the band gets chords, the slide that is up next and the running service clock.',
       f2_t: 'Three zones, no accidents', f2_b: 'Search, preview and live stay apart. Everything you type and click lands in the library or the preview pane, and only Take puts it on the screen.',
       f3_t: 'Jumps for a leader who changes the plan', f3_b: 'Press 0 for the chorus, 1 to 9 for numbered verses, arrows to step through the arrangement. It works from the live pane while the song is already on screen.',
-      f4_t: 'Songs and scripture, entirely offline', f4_b: '1,696 worship songs and the full King James Bible, searchable by any line of text with no internet. Import ChordPro or plain-text lyrics and Kairos finds the duplicates in your library.',
+      f4_t: 'Songs and scripture, entirely offline', f4_b: 'A 1,696-song book of choruses and hymns plus six Bible translations — King James, World English, Darby and Louis Segond in the public domain — all searchable by any line of text with no internet. Import ChordPro or plain-text lyrics and Kairos finds the duplicates in your library.',
       f5_t: 'A schedule drawn to scale', f5_b: 'Enter the planned minutes and every block is drawn at that width against your finish time. Duplicate last Sunday in one click, or keep templates for midweek and youth.',
       f6_t: 'A phone as the remote', f6_b: 'Scan a QR code and any phone or tablet on the church Wi-Fi becomes a controller or a read-only stage monitor. Nothing to install and no account to make.',
       f7_t: 'Panic keys that always answer', f7_b: 'B blacks the screen out, C clears the words and holds the background, L puts the church logo up. One key each, no menus, no mouse.',
@@ -1938,47 +2057,34 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
       kbd_all: 'Every key you can press', kbd_ref: 'Keyboard reference',
       th_key: 'Key', th_action: 'Action', th_context: 'Context',
       k1_a: 'Take', k1_b: 'Swaps Preview with Live.',
-      k2_a: 'Chorus', k2_b: 'Stages the chorus of the live song.',
-      k3_a: 'Verse 1–9', k3_b: 'Jumps to the matching numbered verse.',
-      k4_a: 'Step slides', k4_b: 'Moves back or forward through the arrangement or passage.',
-      k5_a: 'QuickFind', k5_b: 'Opens search over all songs and scripture.',
-      k6_a: 'Stage', k6_b: 'In QuickFind, loads the item into Preview without projecting.',
-      k7_a: 'Send live', k7_b: 'In QuickFind, projects the item straight to Live.',
-      k8_a: 'Blackout', k8_b: 'Cuts the live output to black.',
-      k9_a: 'Clear text', k9_b: 'Clears the words, keeps the background.',
-      k10_a: 'Logo', k10_b: 'Shows the church logo screen.',
-      k11_a: 'Fullscreen', k11_b: 'Toggles fullscreen on the projector and stage windows.',
-      k12_a: 'Undo / Redo', k12_b: 'Reverses or restores schedule and staging edits.',
-      th_eyebrow: '04 / Themes', th_title: 'Three looks for three kinds of rooms',
-      th_lede: 'The same workspace in three colour palettes. Switch any time without restarting.',
-      tc1_b: 'Low glare for the sound booth, where a bright screen would wash into the room.',
-      tc2_b: 'High-contrast light mode for planning services in a sunny office.',
-      tc3_b: 'Bigger type and colour-blocked cards for youth rooms and portable rigs.',
-      pr_eyebrow: '05 / Pricing', pr_title: 'Pay once. Keep it.',
-      pr_lede: 'A one-time licence for your church. Minor updates and patches are free for the life of your version.',
-      pr_plan: 'Kairos licence', pr_price: 'Price set at launch', pr_note: 'One-time payment · multi-computer church licence',
-      pr_li1: 'One payment. No monthly or annual fees.',
-      pr_li2: 'Runs on the booth computer and the office laptop.',
-      pr_li3: 'Every minor and patch update is free.',
-      pr_li4: 'Access is by request for now — use the form below.',
-      upt_cap: 'How updates are priced', upt_h1: 'Update', upt_h2: 'Example', upt_h3: 'What changes', upt_h4: 'Cost',
-      upt_patch: 'Patch', upt_patch_b: 'Bug fixes and stability', upt_free: 'Free', upt_free2: 'Free',
-      upt_minor: 'Minor', upt_minor_b: 'New features and Bible translations',
-      upt_major: 'Major', upt_major_b: 'A new generation of Kairos', upt_major_c: 'Discounted upgrade',
-      upt_fine: 'Existing licence holders receive a substantial discount on major upgrades.',
+      k2_a: 'Step live', k2_b: 'Steps the live slide back or forward.',
+      k3_a: 'Chorus', k3_b: 'Jumps the live song straight to its chorus.',
+      k4_a: 'Verses 1–9', k4_b: 'Jumps the live song to the matching numbered verse.',
+      k5_a: 'Global search', k5_b: 'Opens the quick palette over songs, scripture and actions.',
+      k6_a: 'Navigate', k6_b: 'In the palette, moves through results and quick actions.',
+      k7_a: 'Stage', k7_b: 'In search, loads the highlighted item into Preview.',
+      k8_a: 'Send live', k8_b: 'In search, projects the highlighted item straight to Live.',
+      k9_a: 'Parallel Bible', k9_b: 'In search, opens the reference in parallel translations.',
+      k10_a: 'Close', k10_b: 'Closes the palette, a modal or a dropdown.',
+      k11_a: 'Blackout', k11_b: 'Cuts the live output to black.',
+      k12_a: 'Clear text', k12_b: 'Clears the words, keeps the background.',
+      k13_a: 'Logo', k13_b: 'Shows the church logo screen.',
+      k14_a: 'Open projector', k14_b: 'Two quick presses open the projector window.',
+      k15_a: 'Fullscreen', k15_b: 'In the projector window, toggles fullscreen; Esc closes it.',
+      k16_a: 'Undo / Redo', k16_b: 'Reverses or restores library and schedule edits.',
       rq_eyebrow: 'Request access', rq_title: 'Tell us about your church',
-      rq_lede: 'Kairos is distributed directly to churches for now. Tell us about your team and setup and we will send the installer and activation steps.',
+      rq_lede: 'Kairos is completely free and distributed by request for now. Tell us about your team and setup and we will send the installer and first-run steps.',
       fm_name: 'Your name', fm_name_ph: 'Pastor or AV director', fm_org: 'Church or organization', fm_role: 'Your role', fm_choose: 'Choose one',
       fm_role1: 'Worship leader / music director', fm_role2: 'Media / AV team volunteer', fm_role3: 'Senior pastor / teaching pastor', fm_role4: 'Church administrator', fm_role5: 'Other ministry staff',
       fm_platform: 'Computer in your AV booth', fm_both: 'Both',
       fm_note: 'Your current presentation software', fm_optional: '(optional)', fm_note_ph: 'ProPresenter, EasyWorship, PowerPoint? What gets in your way?',
       fm_consent: 'I agree to receive download access and onboarding email from the Kairos team.', fm_submit: 'Send request',
       next_title: 'What happens next',
-      next1_t: 'We reply personally', next1_b: 'You get the installer for your system and an activation key.',
+      next1_t: 'We reply personally', next1_b: 'You get the installer for your system and the setup steps — no licence key needed.',
       next2_t: 'Import your library', next2_b: 'ChordPro and plain-text songs come in with chords and sections intact.',
       next3_t: 'Rehearse on both screens', next3_b: 'Test the projector and stage monitor with your team before Sunday.',
       next_contact: 'Questions first? Reach us at',
-      fa_eyebrow: '06 / FAQ', fa_title: 'Common questions before you switch',
+      fa_eyebrow: '04 / FAQ', fa_title: 'Common questions before you switch',
       q1_t: 'How does the dual display work?', q1_b: 'Kairos opens a separate window for the sanctuary projector and one for the stage monitor. You pick which physical screen each one uses, and the app remembers it and reopens full screen.',
       q2_t: 'Do I need internet on Sunday morning?', q2_b: 'No. Songs, Bibles, plans and settings live on your computer. A Wi-Fi dropout cannot stop the service.',
       q3_t: 'Can the band use a phone or tablet as a remote?', q3_b: 'Yes. Anyone on the church Wi-Fi scans a QR code and opens the remote in the browser, either as a controller or as a read-only stage monitor.',
@@ -1986,7 +2092,8 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
       q5_t: 'How does copyright reporting work?', q5_b: 'Every song taken live is written to a usage log. When the reporting comes round, export the CSV.',
       q6_t: 'Can I import ChordPro and text files?', q6_b: 'Yes. Chords, sections and duplicates are detected automatically during import.',
       q7_t: 'Which operating systems are supported?', q7_b: 'Windows 10/11 and macOS, Apple Silicon and Intel. A Linux build follows later.',
-      q8_t: 'Is it a subscription?', q8_b: 'No. You pay once for the licence, and minor updates and patches are free.',
+      q8_t: 'Is it really free?', q8_b: 'Yes — Kairos is completely free, for everyone. There is no subscription, no licence fee and no seat limit; access is simply by request for now.',
+      q9_t: 'Are the bundled texts legal to project?', q9_b: 'The King James, World English, Darby and Louis Segond Bibles ship in the public domain — free to display, copy and reuse. Amplified and ESV texts are included for churches that hold those licences; check your terms before projecting them.',
       ft_verse: '“The time is fulfilled, and the kingdom of God is at hand.”', ft_ws: 'The workspace', ft_built: 'Built by',
       err_name: 'Please enter your name.', err_email: 'Please enter your email address.', err_email_bad: 'Please enter a valid email address (e.g. name@church.org).',
       err_org: 'Please enter your church or organization name.', err_role: 'Please choose your primary role.', err_os: 'Please select the operating system used in your AV booth.', err_consent: 'Please check this box to receive your access invite.',
@@ -1994,21 +2101,22 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
       mail_body: 'Your request has been prepared and addressed to {EMAIL}. If your email client does not open automatically, click the button below to send your request.'
     },
     fr: {
-      nav_how: 'Comment ça marche', nav_features: 'Fonctionnalités', nav_themes: 'Thèmes', nav_pricing: 'Tarifs', nav_faq: 'FAQ', nav_request: 'Demander l’accès',
+      nav_how: 'Comment ça marche', nav_features: 'Fonctionnalités', nav_faq: 'FAQ', nav_request: 'Demander l’accès',
       hero_eyebrow: 'Le moment choisi',
       hero_title: 'Rien n’arrive à l’écran par accident.',
-      hero_lede: 'Kairos est un logiciel de présentation pour les services d’église. Planifiez le déroulé, recherchez chants et Écritures sans internet, vérifiez chaque diapositive en privé, puis passez-la au direct vous-même. Fonctionne sous Windows et macOS, et vous payez une seule fois.',
+      hero_lede: 'Kairos est un logiciel de présentation pour les services d’église. Planifiez le déroulé, recherchez chants et Écritures sans internet, vérifiez chaque diapositive en privé, puis passez-la au direct vous-même. Fonctionne sous Windows et macOS —',
+      hero_free: '100 % gratuit, sur demande.',
       btn_request: 'Demander l’accès', btn_try: 'Essayer le pupitre',
       pill_os: 'Windows et macOS', pill_dual: 'Projecteur et moniteur de scène', pill_offline: 'Fonctionne sans internet', pill_remote: 'Télécommande par téléphone en Wi-Fi',
+      pill_free: '100 % gratuit', pill_pd: 'Bibles du domaine public intégrées',
       ws_eyebrow: '01 / L’espace de travail', ws_title: 'Essayez le pupitre avant de décider',
-      ws_lede: 'Un exemple fonctionnel du déroulé du dimanche. Cherchez dans la bibliothèque, cliquez sur une section pour la préparer, puis appuyez sur Take. Cliquez une fois dans l’espace et le clavier répond : Espace envoie, B passe au noir, C efface les mots, L affiche le logo.',
-      ws_theme_label: 'Thème de l’opérateur',
+      ws_lede: 'Un exemple fonctionnel du déroulé du dimanche. Cherchez dans la bibliothèque, cliquez sur une section pour la préparer, puis appuyez sur Take. Cliquez une fois dans l’espace et le clavier répond : Espace envoie, B passe au noir, C efface les mots, L affiche le logo, 0 trouve le refrain.',
       f_eyebrow: '02 / Fonctionnalités', f_title: 'Conçu pour ceux qui le font fonctionner',
       f_lede: 'Kairos a une conviction : celui qui appuie sur les touches ne devrait jamais avoir à expliquer une erreur à l’assemblée.',
       f1_t: 'Deux sorties, un opérateur', f1_b: 'Le projecteur de la salle et le moniteur de confiance de la scène sont des fenêtres séparées. La salle reçoit les paroles ; le groupe reçoit les accords, la prochaine diapositive et l’horloge du service.',
       f2_t: 'Trois zones, aucun accident', f2_b: 'Recherche, aperçu et direct restent séparés. Tout ce que vous tapez et cliquez arrive dans la bibliothèque ou le volet d’aperçu, et seul Take l’affiche à l’écran.',
       f3_t: 'Des raccourcis pour un chef qui change de plan', f3_b: 'Appuyez sur 0 pour le refrain, sur 1 à 9 pour les couplets numérotés, sur les flèches pour parcourir l’arrangement. Cela fonctionne depuis le volet direct pendant que le chant est déjà à l’écran.',
-      f4_t: 'Chants et Écritures, entièrement hors ligne', f4_b: '1 696 chants de louange et la Bible King James complète, consultables par n’importe quelle ligne de texte sans internet. Importez des paroles ChordPro ou texte brut et Kairos repère les doublons de votre bibliothèque.',
+      f4_t: 'Chants et Écritures, entièrement hors ligne', f4_b: 'Un recueil de 1 696 chœurs et cantiques plus six traductions bibliques — King James, World English, Darby et Louis Segond dans le domaine public — consultables par n’importe quelle ligne de texte sans internet. Importez des paroles ChordPro ou texte brut et Kairos repère les doublons de votre bibliothèque.',
       f5_t: 'Un planning dessiné à l’échelle', f5_b: 'Saisissez les minutes prévues et chaque bloc est dessiné à cette largeur par rapport à l’heure de fin. Dupliquez le dimanche dernier en un clic, ou gardez des modèles pour la semaine et les jeunes.',
       f6_t: 'Un téléphone comme télécommande', f6_b: 'Scannez un code QR et n’importe quel téléphone ou tablette sur le Wi-Fi de l’église devient un contrôleur ou un moniteur de scène en lecture seule. Rien à installer et aucun compte à créer.',
       f7_t: 'Des touches de secours qui répondent toujours', f7_b: 'B passe l’écran au noir, C efface les mots en gardant le fond, L affiche le logo de l’église. Une touche chacune, pas de menus, pas de souris.',
@@ -2021,47 +2129,34 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
       kbd_all: 'Toutes les touches disponibles', kbd_ref: 'Référence clavier',
       th_key: 'Touche', th_action: 'Action', th_context: 'Contexte',
       k1_a: 'Take', k1_b: 'Échange l’aperçu et le direct.',
-      k2_a: 'Refrain', k2_b: 'Prépare le refrain du chant au direct.',
-      k3_a: 'Couplet 1–9', k3_b: 'Saute au couplet numéroté correspondant.',
-      k4_a: 'Pas à pas', k4_b: 'Recule ou avance dans l’arrangement ou le passage.',
-      k5_a: 'QuickFind', k5_b: 'Ouvre la recherche sur tous les chants et l’Écriture.',
-      k6_a: 'Préparer', k6_b: 'Dans QuickFind, charge l’élément dans l’aperçu sans le projeter.',
-      k7_a: 'Envoyer au direct', k7_b: 'Dans QuickFind, projette l’élément directement au direct.',
-      k8_a: 'Écran noir', k8_b: 'Coupe la sortie directe en noir.',
-      k9_a: 'Effacer le texte', k9_b: 'Efface les mots, garde le fond.',
-      k10_a: 'Logo', k10_b: 'Affiche l’écran du logo de l’église.',
-      k11_a: 'Plein écran', k11_b: 'Bascule le plein écran sur les fenêtres projecteur et scène.',
-      k12_a: 'Annuler / Rétablir', k12_b: 'Annule ou restaure les modifications du planning et de la préparation.',
-      th_eyebrow: '04 / Thèmes', th_title: 'Trois styles pour trois types de salles',
-      th_lede: 'Le même espace de travail en trois palettes de couleurs. Changez à tout moment sans redémarrer.',
-      tc1_b: 'Faible éblouissement pour la régie, où un écran lumineux se diffuserait dans la salle.',
-      tc2_b: 'Mode clair à fort contraste pour préparer les services dans un bureau ensoleillé.',
-      tc3_b: 'Texte plus grand et cartes colorées pour les salles de jeunes et les installations mobiles.',
-      pr_eyebrow: '05 / Tarifs', pr_title: 'Payez une fois. Gardez-le.',
-      pr_lede: 'Une licence unique pour votre église. Les mises à jour mineures et les correctifs sont gratuits pour toute la durée de votre version.',
-      pr_plan: 'Licence Kairos', pr_price: 'Prix fixé au lancement', pr_note: 'Paiement unique · licence multi-ordinateurs pour l’église',
-      pr_li1: 'Un seul paiement. Aucun frais mensuel ni annuel.',
-      pr_li2: 'S’installe sur l’ordinateur de la régie et sur le portable du bureau.',
-      pr_li3: 'Toutes les mises à jour mineures et les correctifs sont gratuits.',
-      pr_li4: 'L’accès se fait pour l’instant sur demande — utilisez le formulaire ci-dessous.',
-      upt_cap: 'Comment les mises à jour sont tarifées', upt_h1: 'Mise à jour', upt_h2: 'Exemple', upt_h3: 'Ce qui change', upt_h4: 'Coût',
-      upt_patch: 'Correctif', upt_patch_b: 'Corrections de bugs et stabilité', upt_free: 'Gratuit', upt_free2: 'Gratuit',
-      upt_minor: 'Mineure', upt_minor_b: 'Nouvelles fonctions et traductions bibliques',
-      upt_major: 'Majeure', upt_major_b: 'Une nouvelle génération de Kairos', upt_major_c: 'Mise à niveau à tarif réduit',
-      upt_fine: 'Les détenteurs de licence bénéficient d’une remise importante sur les mises à niveau majeures.',
+      k2_a: 'Pas à pas', k2_b: 'Recule ou avance la diapositive au direct.',
+      k3_a: 'Refrain', k3_b: 'Fait passer le chant au direct directement à son refrain.',
+      k4_a: 'Couplets 1–9', k4_b: 'Fait passer le chant au direct au couplet numéroté correspondant.',
+      k5_a: 'Recherche globale', k5_b: 'Ouvre la palette rapide sur les chants, l’Écriture et les actions.',
+      k6_a: 'Naviguer', k6_b: 'Dans la palette, parcourt les résultats et les actions rapides.',
+      k7_a: 'Préparer', k7_b: 'Dans la recherche, charge l’élément surligné dans l’aperçu.',
+      k8_a: 'Envoyer au direct', k8_b: 'Dans la recherche, projette l’élément surligné directement au direct.',
+      k9_a: 'Bible parallèle', k9_b: 'Dans la recherche, ouvre la référence en traductions parallèles.',
+      k10_a: 'Fermer', k10_b: 'Ferme la palette, une boîte de dialogue ou un menu déroulant.',
+      k11_a: 'Écran noir', k11_b: 'Coupe la sortie directe en noir.',
+      k12_a: 'Effacer le texte', k12_b: 'Efface les mots, garde le fond.',
+      k13_a: 'Logo', k13_b: 'Affiche l’écran du logo de l’église.',
+      k14_a: 'Ouvrir le projecteur', k14_b: 'Deux pressions rapides ouvrent la fenêtre projecteur.',
+      k15_a: 'Plein écran', k15_b: 'Dans la fenêtre projecteur, bascule le plein écran ; Échap la ferme.',
+      k16_a: 'Annuler / Rétablir', k16_b: 'Annule ou restaure les modifications de la bibliothèque et du planning.',
       rq_eyebrow: 'Demander l’accès', rq_title: 'Parlez-nous de votre église',
-      rq_lede: 'Kairos est pour l’instant distribué directement aux églises. Parlez-nous de votre équipe et de votre installation et nous vous enverrons l’installeur et les étapes d’activation.',
+      rq_lede: 'Kairos est entièrement gratuit et distribué sur demande pour l’instant. Parlez-nous de votre équipe et de votre installation et nous vous enverrons l’installeur et les étapes de premier démarrage.',
       fm_name: 'Votre nom', fm_name_ph: 'Pasteur ou responsable AV', fm_org: 'Église ou organisation', fm_role: 'Votre rôle', fm_choose: 'Choisissez',
       fm_role1: 'Chef de louange / directeur musical', fm_role2: 'Bénévole média / AV', fm_role3: 'Pasteur principal / enseignant', fm_role4: 'Administrateur d’église', fm_role5: 'Autre personnel de ministère',
       fm_platform: 'Ordinateur de votre régie', fm_both: 'Les deux',
       fm_note: 'Votre logiciel de présentation actuel', fm_optional: '(facultatif)', fm_note_ph: 'ProPresenter, EasyWorship, PowerPoint ? Qu’est-ce qui vous gêne ?',
       fm_consent: 'J’accepte de recevoir l’accès au téléchargement et les courriels d’accompagnement de l’équipe Kairos.', fm_submit: 'Envoyer la demande',
       next_title: 'Et ensuite ?',
-      next1_t: 'Nous répondons personnellement', next1_b: 'Vous recevez l’installeur pour votre système et une clé d’activation.',
+      next1_t: 'Nous répondons personnellement', next1_b: 'Vous recevez l’installeur pour votre système et les étapes d’installation — aucune clé de licence requise.',
       next2_t: 'Importez votre bibliothèque', next2_b: 'Les chants ChordPro et texte brut arrivent avec accords et sections intacts.',
       next3_t: 'Répétez sur les deux écrans', next3_b: 'Testez le projecteur et le moniteur de scène avec votre équipe avant dimanche.',
       next_contact: 'Des questions d’abord ? Écrivez-nous à',
-      fa_eyebrow: '06 / FAQ', fa_title: 'Questions fréquentes avant de changer',
+      fa_eyebrow: '04 / FAQ', fa_title: 'Questions fréquentes avant de changer',
       q1_t: 'Comment fonctionne le double affichage ?', q1_b: 'Kairos ouvre une fenêtre séparée pour le projecteur de la salle et une pour le moniteur de scène. Vous choisissez l’écran physique de chacune, et l’application s’en souvient et les rouvre en plein écran.',
       q2_t: 'Faut-il internet le dimanche matin ?', q2_b: 'Non. Chants, Bibles, plannings et réglages sont sur votre ordinateur. Une coupure de Wi-Fi ne peut pas interrompre le service.',
       q3_t: 'Le groupe peut-il utiliser un téléphone ou une tablette comme télécommande ?', q3_b: 'Oui. Toute personne sur le Wi-Fi de l’église scanne un code QR et ouvre la télécommande dans le navigateur, en contrôleur ou en moniteur de scène en lecture seule.',
@@ -2069,7 +2164,8 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
       q5_t: 'Comment fonctionne la déclaration des droits d’auteur ?', q5_b: 'Chaque chant projeté est inscrit dans un journal d’utilisation. Au moment de la déclaration, exportez le CSV.',
       q6_t: 'Puis-je importer des fichiers ChordPro et texte ?', q6_b: 'Oui. Les accords, les sections et les doublons sont détectés automatiquement à l’importation.',
       q7_t: 'Quels systèmes sont pris en charge ?', q7_b: 'Windows 10/11 et macOS, Apple Silicon et Intel. Une version Linux suivra.',
-      q8_t: 'Est-ce un abonnement ?', q8_b: 'Non. Vous payez la licence une fois, et les mises à jour mineures et les correctifs sont gratuits.',
+      q8_t: 'Est-ce vraiment gratuit ?', q8_b: 'Oui — Kairos est entièrement gratuit, pour tous. Aucun abonnement, aucun droit de licence, aucune limite de postes ; l’accès se fait simplement sur demande pour l’instant.',
+      q9_t: 'Les textes fournis sont-ils libres de projection ?', q9_b: 'Les Bibles King James, World English, Darby et Louis Segond sont dans le domaine public — libres d’affichage, de copie et de réutilisation. Les textes Amplified et ESV sont aussi inclus pour les églises qui en détiennent la licence ; vérifiez vos droits avant de les projeter.',
       ft_verse: '« Le temps est accompli, et le royaume de Dieu est proche. »', ft_ws: 'L’espace de travail', ft_built: 'Réalisé par',
       err_name: 'Veuillez saisir votre nom.', err_email: 'Veuillez saisir votre adresse courriel.', err_email_bad: 'Veuillez saisir une adresse courriel valide (ex. nom@eglise.org).',
       err_org: 'Veuillez saisir le nom de votre église ou organisation.', err_role: 'Veuillez choisir votre rôle principal.', err_os: 'Veuillez sélectionner le système utilisé dans votre régie.', err_consent: 'Veuillez cocher cette case pour recevoir votre invitation.',
@@ -2117,85 +2213,50 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
 
   applyLang();
 
-  /* ---- Pricing & Contact Init ---- */
+  /* ---- Contact Init ---- */
   (function() {
-    if (CONFIG.price) {
-      var a = $('priceAmount');
-      a.textContent = CONFIG.price;
-      a.classList.remove('pending');
-    }
-    if (CONFIG.majorUpgradePrice) {
-      $('majorCost').textContent = 'Discounted upgrade (' + CONFIG.majorUpgradePrice + ')';
-    }
     if (CONFIG.contactEmail) {
       $('contactLine').hidden = false;
       $('contactEmail').textContent = CONFIG.contactEmail;
     }
   })();
 
-  /* ---- Interactive Hero Application Switcher Sample ---- */
+  /* ---- Interactive Workspace Sample ---- */
+  var ICON_MUSIC = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+  var ICON_BOOK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
+  var ICON_PLAY = '<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21"/></svg>';
+  var ICON_LIVE = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>';
+
+  // Parts: [label, slide text, digit hotkey]
   var ITEMS = [
     {
-      id: 'song1',
-      badge: 'S',
-      title: 'Morning Light',
-      sub: 'Sample song · Key G · 4:30',
+      id: 'grace',
+      title: 'Amazing Grace',
+      sub: 'John Newton · Key F',
+      key: 'F',
       kind: 'SECTIONS',
-      bg: 'linear-gradient(160deg,#3A2410 0%,#8A5A2B 100%)',
-      chords: 'G · C · Em · D',
-      parts: [
-        ['Verse 1', 'We lift our voices to the morning light\nEvery heart awake to sing', 'Morning Light · Verse 1', '1'],
-        ['Chorus', 'Holy, holy, You are near\nLight of life, we gather here', 'Morning Light · Chorus', '0'],
-        ['Verse 2', 'Through the valleys and the quiet years\nYou have carried us along', 'Morning Light · Verse 2', '2'],
-        ['Bridge', 'Rise up, rise up, let the whole earth sing\nRise up, rise up, to our risen King', 'Morning Light · Bridge', '3']
-      ]
-    },
-    {
-      id: 'john',
-      badge: 'B',
-      title: 'John 3:16–17',
-      sub: 'KJV · 2 verses',
-      kind: 'VERSES',
       bg: 'linear-gradient(160deg,#0F172A 0%,#1E3A5F 100%)',
-      chords: 'Scripture Reading',
       parts: [
-        ['v16', 'For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.', 'John 3:16 · KJV', '1'],
-        ['v17', 'For God sent not his Son into the world to condemn the world; but that the world through him might be saved.', 'John 3:17 · KJV', '2']
-      ]
-    },
-    {
-      id: 'song2',
-      badge: 'S',
-      title: 'Hold Us Steady',
-      sub: 'Sample song · Key D · 4:00',
-      kind: 'SECTIONS',
-      bg: 'linear-gradient(160deg,#2A1B3A 0%,#5A3A7A 100%)',
-      chords: 'D · G · Bm · A',
-      parts: [
-        ['Verse 1', 'When the waters rise and the night is long\nYou are the anchor, You are strong', 'Hold Us Steady · Verse 1', '1'],
-        ['Chorus', 'Hold us steady, hold us near\nYou are faithful, we are here', 'Hold Us Steady · Chorus', '0'],
-        ['Bridge', 'We will not be shaken, we will not fear\nYou are with us, You are here', 'Hold Us Steady · Bridge', '3']
+        ['Verse 1', 'Amazing grace!\nHow sweet the sound,\nThat saved a wretch like me!\nI once was lost,\nBut now I\'m found,\nWas blind, but now I see.', '1'],
+        ['Verse 2', '\'Twas grace that taught\nMy heart to fear,\nAnd grace my fears relieved;\nHow precious did\nThat grace appear\nThe hour I first believed;', '2'],
+        ['Verse 3', 'Through many dangers,\nToils and snares,\nI have already come;\nHis grace hath brought\nMe safe thus far,\nAnd grace will lead me home.', '3'],
       ]
     }
   ];
 
   var PLAN = [
     { t: 'Welcome Loop', m: 10, id: null },
-    { t: 'Morning Light', m: 5, id: 'song1' },
-    { t: 'John 3:16–17', m: 3, id: 'john' },
-    { t: 'Hold Us Steady', m: 4, id: 'song2' },
+    { t: 'Amazing Grace', m: 5, id: 'grace' },
     { t: 'Sermon & Prayer', m: 30, id: null },
-    { t: 'Benediction', m: 3, id: null }
   ];
 
   var TARGET = 55;
   var state = {
-    sel: 'song1',
-    prev: { i: 'song1', p: 1 },
-    live: { i: 'song1', p: 0 },
+    sel: 'grace',
+    prev: { i: 'grace', p: 1 },   // staged in Preview (Verse 2)
+    live: { i: 'grace', p: 0 },   // on the projector (Verse 1)
     q: '',
-    panic: null,          // 'black' | 'clear' | 'logo' | null
-    displayMode: 'proj'   // 'proj' | 'stage'
+    panic: null                   // 'black' | 'clear' | 'logo' | null
   };
 
   function byId(id) {
@@ -2208,119 +2269,140 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
   function say(t) { $('status').textContent = t; }
   function partName(ref) {
     var it = byId(ref.i);
-    return it.parts[ref.p][2];
+    return it.title + ' · ' + it.parts[ref.p][0];
   }
 
-  function fillSlide(boxId, capId, ref, isLiveOutput) {
+  function fillSlide(boxId, ref, isLiveOutput) {
     var it = byId(ref.i), pt = it.parts[ref.p], box = $(boxId);
     if (!box) return;
+    var body = box.querySelector('.slide-in div');
+    var foot = box.querySelectorAll('.slide-foot span');
 
     if (isLiveOutput && state.panic === 'black') {
       box.style.background = '#000000';
-      var inner = box.querySelector('.slide-in');
-      if (inner) {
-        inner.children[0].textContent = '';
-        inner.children[1].textContent = '[BLACKOUT ACTIVE]';
-      }
-      $(capId).textContent = 'Display cut to black (Press B to restore)';
+      body.textContent = '';
+      foot[0].textContent = 'BLACKOUT';
+      foot[1].textContent = 'Press B to restore';
       return;
     }
-
-    if (isLiveOutput && state.panic === 'clear') {
-      box.style.background = it.bg;
-      var inner = box.querySelector('.slide-in');
-      if (inner) {
-        inner.children[0].textContent = '';
-        inner.children[1].textContent = '[TEXT CLEARED]';
-      }
-      $(capId).textContent = 'Text cleared · Background holding';
-      return;
-    }
-
-    if (isLiveOutput && state.panic === 'logo') {
-      box.style.background = 'radial-gradient(circle at center, #1B294B 0%, #0F172A 100%)';
-      var inner = box.querySelector('.slide-in');
-      if (inner) {
-        inner.children[0].textContent = 'KAIROS';
-        inner.children[1].textContent = 'Worship Service';
-      }
-      $(capId).textContent = 'Church logo screen active';
-      return;
-    }
-
     box.style.background = it.bg;
-    var inner = box.querySelector('.slide-in');
-    if (inner) {
-      inner.children[0].textContent = pt[1];
-      inner.children[1].textContent = pt[2];
-    }
-    $(capId).textContent = pt[2];
-
-    // Stage view sync
-    if (isLiveOutput) {
-      $('smCurrent').innerHTML = pt[1].replace(/\n/g, '<br>');
-      $('smChords').textContent = it.chords || 'Live Lyrics';
-      var nextPt = byId(state.prev.i).parts[state.prev.p];
-      $('smNextText').textContent = nextPt[0] + ' (' + byId(state.prev.i).title + ')';
-    }
+    body.textContent = pt[1];
+    foot[0].textContent = it.title;
+    foot[1].textContent = (ref.p + 1) + '/' + it.parts.length + (it.key ? ' · Key: ' + it.key : ' · KJV');
   }
 
   function renderResults() {
     var q = state.q.toLowerCase().trim(), box = $('results');
     box.replaceChildren();
     var shown = 0;
-    ITEMS.forEach(function(it) {
-      var hay = (it.title + ' ' + it.sub + ' ' + it.parts.map(function(p) { return p[0] + ' ' + p[1] + ' ' + p[2]; }).join(' ')).toLowerCase();
-      if (q && hay.indexOf(q) < 0) return;
-      shown++;
-      var b = el('button', 'res');
-      b.type = 'button';
-      b.setAttribute('aria-pressed', String(state.sel === it.id));
-      b.appendChild(el('span', 'b', it.badge));
-      var w = el('span');
-      w.appendChild(el('span', 't', it.title));
-      w.appendChild(el('span', 's', it.sub));
-      b.appendChild(w);
-      b.addEventListener('click', function() {
-        state.sel = it.id;
-        render();
-        say('Showing ' + it.title + '. Preview and Live are unchanged.');
+    if (!q) {
+      box.appendChild(el('p', 'empty', 'Type to search songs — results appear here.'));
+    } else {
+      ITEMS.forEach(function(it) {
+        var hay = (it.title + ' ' + it.sub + ' ' + it.parts.map(function(p) { return p[0] + ' ' + p[1]; }).join(' ')).toLowerCase();
+        if (hay.indexOf(q) < 0) return;
+        shown++;
+        var b = el('button', 'res');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', String(state.sel === it.id));
+        var mi = el('span', 'mi');
+        mi.innerHTML = it.kind === 'VERSES' ? ICON_BOOK : ICON_MUSIC;
+        var w = el('span', 'w');
+        w.appendChild(el('span', 't', it.title));
+        w.appendChild(el('span', 's', it.sub));
+        var meta = el('span', 'meta');
+        if (it.key) meta.appendChild(el('span', 'kc', it.key));
+        meta.appendChild(el('span', 'pc', String(it.parts.length)));
+        b.appendChild(mi);
+        b.appendChild(w);
+        b.appendChild(meta);
+        b.addEventListener('click', function() {
+          state.sel = it.id;
+          render();
+          say('Showing ' + it.title + '. Preview and Live are unchanged.');
+        });
+        box.appendChild(b);
       });
-      box.appendChild(b);
-    });
-    if (!shown) box.appendChild(el('p', 'empty', 'No matching items. Try another keyword.'));
+      if (!shown) box.appendChild(el('p', 'empty', 'No songs found matching filter.'));
+    }
+    $('libCount').textContent = '(' + shown + ')';
   }
 
-  function renderParts() {
+  function renderSong() {
     var it = byId(state.sel), box = $('parts');
-    $('partsKind').textContent = it.kind;
-    $('partsTitle').textContent = it.title;
+    $('songTitle').textContent = it.title;
+    $('songSub').textContent = it.sub;
     box.replaceChildren();
     it.parts.forEach(function(pt, idx) {
       var isLive = state.live.i === it.id && state.live.p === idx;
       var isPrev = state.prev.i === it.id && state.prev.p === idx;
-      var b = el('button', 'part' + (isLive ? ' is-live' : '') + (isPrev ? ' is-prev' : ''));
-      b.type = 'button';
+      var card = el('div', 'part' + (isLive ? ' is-live' : '') + (isPrev ? ' is-prev' : ''));
+      card.setAttribute('role', 'button');
+      card.tabIndex = 0;
+      card.title = pt[0] + ' — click stages, double-click goes live';
 
-      var lbl = el('span', 'l');
-      lbl.appendChild(document.createTextNode(pt[0]));
-      if (pt[3]) {
-        var kbd = el('span', 'sr', 'Hotkey ' + pt[3]);
-        lbl.appendChild(kbd);
-      }
-      b.appendChild(lbl);
-
-      var tx = el('span', 'x');
-      tx.textContent = pt[1];
-      b.appendChild(tx);
-
-      if (isLive) b.appendChild(el('span', 'tag tag-live', 'LIVE'));
-      else if (isPrev) b.appendChild(el('span', 'tag tag-prev', 'STAGED'));
-
-      b.addEventListener('click', function() {
+      var ph = el('span', 'ph');
+      ph.appendChild(el('span', 'l', pt[0]));
+      if (isLive) ph.appendChild(el('span', 'st live', 'LIVE'));
+      else if (isPrev) ph.appendChild(el('span', 'st prev', 'STAGED'));
+      var pb = el('span', 'pb');
+      var pv = el('span', 'pv-btn');
+      pv.innerHTML = ICON_PLAY + 'Preview';
+      pv.addEventListener('click', function(e) {
+        e.stopPropagation();
         state.prev = { i: it.id, p: idx };
         render();
-        say(pt[2] + ' staged in Preview.');
+        say(pt[0] + ' of ' + it.title + ' staged in Preview.');
+      });
+      var lv = el('span', 'lv-btn');
+      lv.innerHTML = ICON_LIVE + 'Live';
+      lv.addEventListener('click', function(e) {
+        e.stopPropagation();
+        goLive(it.id, idx);
+        say(pt[0] + ' of ' + it.title + ' is live.');
+      });
+      pb.appendChild(pv);
+      pb.appendChild(lv);
+      ph.appendChild(pb);
+      card.appendChild(ph);
+      card.appendChild(el('span', 'x', pt[1]));
+
+      card.addEventListener('click', function() {
+        state.prev = { i: it.id, p: idx };
+        render();
+        say(pt[0] + ' of ' + it.title + ' staged in Preview.');
+      });
+      card.addEventListener('dblclick', function() {
+        goLive(it.id, idx);
+        say(pt[0] + ' of ' + it.title + ' is live.');
+      });
+      card.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (e.shiftKey) { goLive(it.id, idx); say(pt[0] + ' of ' + it.title + ' is live.'); }
+          else { state.prev = { i: it.id, p: idx }; render(); say(pt[0] + ' of ' + it.title + ' staged in Preview.'); }
+        }
+      });
+      box.appendChild(card);
+    });
+  }
+
+  function renderChips() {
+    var box = $('chips');
+    box.replaceChildren();
+    var it = byId(state.live.i);
+    if (it.kind !== 'SECTIONS') { box.hidden = true; return; }
+    box.hidden = false;
+    it.parts.forEach(function(pt, idx) {
+      if (!pt[2]) return;
+      var on = state.live.p === idx;
+      var b = el('button', 'chip' + (on ? ' on' : ''));
+      b.type = 'button';
+      b.innerHTML = '<kbd>' + pt[2] + '</kbd>' + pt[0];
+      b.title = 'Go live: ' + pt[0] + ' (' + pt[2] + ')';
+      b.addEventListener('click', function() {
+        goLive(it.id, idx);
+        say(pt[0] + ' is live.');
       });
       box.appendChild(b);
     });
@@ -2336,10 +2418,9 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
 
     PLAN.forEach(function(b, idx) {
       if (idx < liveIdx) before += b.m;
-      var isLive = idx === liveIdx;
       var node;
       if (b.id) {
-        node = el('button', 'blk' + (isLive ? ' is-live' : ''), b.t);
+        node = el('button', 'blk' + (idx === liveIdx ? ' is-live' : ''), b.t);
         node.type = 'button';
         node.addEventListener('click', function() {
           state.sel = b.id;
@@ -2357,45 +2438,37 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
 
     if (liveIdx >= 0) {
       var ph = el('div', 'playhead');
-      var liveBlock = PLAN[liveIdx];
-      ph.style.left = (((before + liveBlock.m * 0.5) / total) * 100).toFixed(1) + '%';
+      ph.style.left = (((before + PLAN[liveIdx].m * 0.5) / total) * 100).toFixed(1) + '%';
       box.appendChild(ph);
     }
 
-    $('planInfo').textContent = 'Plan ' + total + ' min · Target ' + TARGET + ' min · ';
     var spare = TARGET - total;
-    var sp = el('b', null, spare >= 0 ? spare + ' min spare' : Math.abs(spare) + ' min OVER');
-    $('planInfo').appendChild(sp);
-
-    var endMin = 600 + total;
-    $('endsAt').textContent = 'Est. End: ' + Math.floor(endMin / 60) + ':' + String(endMin % 60).padStart(2, '0');
+    $('planInfo').textContent = 'Plan ' + total + ' min · target ' + TARGET + ' min · ';
+    $('planInfo').appendChild(el('b', null, spare >= 0 ? spare + ' min spare' : Math.abs(spare) + ' min over'));
   }
 
   function render() {
     renderResults();
-    renderParts();
-    fillSlide('prevSlide', 'prevCap', state.prev, false);
-    fillSlide('liveSlide', 'liveCap', state.live, true);
+    renderSong();
+    fillSlide('prevSlide', state.prev, false);
+    fillSlide('liveSlide', state.live, true);
+    $('prevCap').textContent = partName(state.prev) + ' (staged)';
+    $('liveCap').textContent = partName(state.live) + ' (on projector)';
+    renderChips();
     renderRibbon();
 
-    // Panic buttons highlight
     $('panicBlack').setAttribute('data-active', String(state.panic === 'black'));
-    $('panicClear').setAttribute('data-active', String(state.panic === 'clear'));
-    $('panicLogo').setAttribute('data-active', String(state.panic === 'logo'));
-
-    // Output view toggles
-    var isStage = state.displayMode === 'stage';
-    $('btnModeAudience').setAttribute('aria-pressed', String(!isStage));
-    $('btnModeStage').setAttribute('aria-pressed', String(isStage));
-    $('liveSlideInner').hidden = isStage;
-    $('liveStageView').hidden = !isStage;
   }
 
-  // Event Listeners for Switcher
-  $('appSearch').addEventListener('input', function(e) {
+  // Search inputs (top palette box + library filter) stay in sync
+  function onSearch(e) {
     state.q = e.target.value;
+    var other = e.target.id === 'appSearch' ? $('songFilter') : $('appSearch');
+    other.value = state.q;
     renderResults();
-  });
+  }
+  $('appSearch').addEventListener('input', onSearch);
+  $('songFilter').addEventListener('input', onSearch);
 
   function doTake() {
     if (state.panic) state.panic = null;
@@ -2406,11 +2479,32 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
     say(partName(state.live) + ' is now live. ' + partName(state.prev) + ' returned to Preview.');
   }
 
-  $('take').addEventListener('click', doTake);
+  function goLive(i, p) {
+    state.live = { i: i, p: p };
+    state.panic = null;
+    render();
+  }
 
-  // Global Keyboard Shortcuts (Space for Take, B, C, L, 0)
+  function stepLive(d) {
+    var it = byId(state.live.i);
+    var n = Math.max(0, Math.min(it.parts.length - 1, state.live.p + d));
+    if (n === state.live.p) return;
+    goLive(it.id, n);
+    say(it.parts[n][0] + ' of ' + it.title + ' is live.');
+  }
+
+  function togglePanic(kind) {
+    state.panic = state.panic === kind ? null : kind;
+    render();
+  }
+
+  $('take').addEventListener('click', doTake);
+  $('btnPrev').addEventListener('click', function() { stepLive(-1); });
+  $('btnNext').addEventListener('click', function() { stepLive(1); });
+  $('panicBlack').addEventListener('click', function() { togglePanic('black'); });
+
+  // Global keyboard (Space takes, B/C/L panic, digits jump live, arrows step)
   window.addEventListener('keydown', function(ev) {
-    // Only capture when not focused inside regular form fields
     var tag = ev.target.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
@@ -2418,52 +2512,40 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
       ev.preventDefault();
       doTake();
     } else if (ev.key === 'b' || ev.key === 'B') {
-      state.panic = state.panic === 'black' ? null : 'black';
-      render();
-    } else if (ev.key === 'c' || ev.key === 'C') {
-      state.panic = state.panic === 'clear' ? null : 'clear';
-      render();
-    } else if (ev.key === 'l' || ev.key === 'L') {
-      state.panic = state.panic === 'logo' ? null : 'logo';
-      render();
-    } else if (ev.key === '0') {
-      // Jump to Chorus
-      var cur = byId(state.live.i);
-      for (var p = 0; p < cur.parts.length; p++) {
-        if (cur.parts[p][0].indexOf('Chorus') >= 0) {
-          state.prev = { i: cur.id, p: p };
-          doTake();
+      togglePanic('black');
+    } else if (ev.key === 'ArrowRight') {
+      stepLive(1);
+    } else if (ev.key === 'ArrowLeft') {
+      stepLive(-1);
+    } else if (/^[0-9]$/.test(ev.key)) {
+      var it = byId(state.live.i);
+      for (var p = 0; p < it.parts.length; p++) {
+        if (it.parts[p][2] === ev.key) {
+          goLive(it.id, p);
+          say(it.parts[p][0] + ' is live.');
           break;
         }
       }
     }
   });
 
-  // Panic button clicks
-  $('panicBlack').addEventListener('click', function() {
-    state.panic = state.panic === 'black' ? null : 'black';
-    render();
+  // Layout presets — Focus collapses the scheduler like the real preset
+  var layoutBtns = document.querySelectorAll('[data-layout-btn]');
+  function setLayout(name) {
+    $('app').setAttribute('data-layout', name);
+    Array.prototype.forEach.call(layoutBtns, function(o) {
+      o.setAttribute('aria-pressed', String(o.getAttribute('data-layout-btn') === name));
+    });
+    $('schedToggle').textContent = name === 'focus' ? 'Maximize' : 'Minimize';
+  }
+  Array.prototype.forEach.call(layoutBtns, function(b) {
+    b.addEventListener('click', function() { setLayout(b.getAttribute('data-layout-btn')); });
   });
-  $('panicClear').addEventListener('click', function() {
-    state.panic = state.panic === 'clear' ? null : 'clear';
-    render();
-  });
-  $('panicLogo').addEventListener('click', function() {
-    state.panic = state.panic === 'logo' ? null : 'logo';
-    render();
-  });
-
-  // Display mode toggles
-  $('btnModeAudience').addEventListener('click', function() {
-    state.displayMode = 'proj';
-    render();
-  });
-  $('btnModeStage').addEventListener('click', function() {
-    state.displayMode = 'stage';
-    render();
+  $('schedToggle').addEventListener('click', function() {
+    setLayout($('app').getAttribute('data-layout') === 'focus' ? 'run' : 'focus');
   });
 
-  // Operator Themes
+  // Operator themes
   var themeBtns = document.querySelectorAll('[data-theme-btn]');
   Array.prototype.forEach.call(themeBtns, function(b) {
     b.addEventListener('click', function() {
