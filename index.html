@@ -1233,6 +1233,140 @@ kbd {
 
 .fine { font-size: .88rem; color: var(--muted); margin-top: 12px; }
 
+/* Documentation Tabs & Cards */
+.doc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.doc-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 .9rem/1 var(--sans);
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.doc-tab:hover { color: var(--ink); border-color: var(--muted); }
+.doc-tab[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.doc-card h3 { font-size: 1.25rem; }
+.doc-card p, .doc-card li { color: var(--muted); font-size: .95rem; line-height: 1.55; }
+.doc-list { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.doc-list code, .doc-card code {
+  font: 500 .84rem/1.4 var(--mono);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--ink);
+}
+
+.doc-code {
+  margin: 4px 0 0;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: 400 .82rem/1.5 var(--mono);
+  color: var(--ink);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+@media (max-width: 820px) {
+  .doc-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.msg-intro {
+  margin-bottom: 24px;
+  gap: 18px;
+}
+
+.msg-intro-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: start;
+}
+
+.msg-intro-text {
+  display: grid;
+  gap: 12px;
+}
+
+.msg-intro-img {
+  width: 190px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  object-fit: cover;
+  display: block;
+}
+
+.msg-quote {
+  margin: 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-alt);
+  border-radius: 0 8px 8px 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.06rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.msg-quote cite {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: .8rem;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+
+.msg-pub {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: .95rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 720px) {
+  .msg-intro-row { grid-template-columns: minmax(0, 1fr); }
+  .msg-intro-img { width: min(260px, 100%); }
+}
+
 /* Request Form */
 .req {
   display: grid;
@@ -1398,12 +1532,13 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
     <nav class="nav" aria-label="Main navigation">
       <a class="link" href="#how" data-i18n="nav_how">How it works</a>
       <a class="link" href="#features" data-i18n="nav_features">Features</a>
+      <a class="link" href="#docs" data-i18n="nav_docs">Docs</a>
       <a class="link" href="#faq" data-i18n="nav_faq">FAQ</a>
       <div class="lang-toggle" role="group" aria-label="Language / Langue">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="fr" aria-pressed="false">FR</button>
       </div>
-      <a class="btn btn-primary" href="#request" data-i18n="nav_request">Request access</a>
+      <a class="btn btn-primary" href="#request" data-i18n="nav_request">Request Download</a>
     </nav>
   </div>
 </header>
@@ -1419,7 +1554,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
       <p class="lede"><span data-i18n="hero_lede">Kairos is presentation software for church services. Plan the running order, search songs and scripture with no internet, check every slide privately, then take it live yourself. Runs on Windows and macOS —</span> <mark data-i18n="hero_free">100% free, by request.</mark></p>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#request" data-i18n="btn_request">Request access</a>
+        <a class="btn btn-primary" href="#request" data-i18n="btn_request">Request Download</a>
         <a class="btn btn-quiet" href="#workspace" data-i18n="btn_try">Try the switcher</a>
       </div>
 
@@ -1447,6 +1582,14 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
         <span class="spec-pill">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
           <span data-i18n="pill_pd">Public-domain Bibles built in</span>
+        </span>
+        <span class="spec-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+          <span data-i18n="pill_obs">OBS livestream overlay</span>
+        </span>
+        <span class="spec-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span data-i18n="pill_bilingual">English &amp; French UI</span>
         </span>
       </div>
     </div>
@@ -1698,6 +1841,46 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
           <p data-i18n="f8_b">Every song that goes live is logged with its author and timestamp. Export a CSV when the reporting comes round, and Kairos keeps a daily snapshot of your library.</p>
         </div>
       </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+        </div>
+        <div>
+          <h3 data-i18n="f9_t">OBS Browser-Source overlay</h3>
+          <p data-i18n="f9_b">Stream clean lyrics and scripture to OBS Studio over a local /obs URL. Pick transparent or themed backgrounds, lower-third or centered placement, custom font, shadow, and opacity.</p>
+        </div>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        </div>
+        <div>
+          <h3 data-i18n="f10_t">Message library (VOG &amp; SHP)</h3>
+          <p data-i18n="f10_b">Browse and project unified VOG and SHP sermon editions offline in English and French, compare editions side by side, search every paragraph with Ctrl+M, and style Live sermon typography independently.</p>
+        </div>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        </div>
+        <div>
+          <h3 data-i18n="f11_t">Stage chat &amp; quick alerts</h3>
+          <p data-i18n="f11_b">Send silent messages and one-tap alerts from the AV booth to the Presenter window and connected LAN remotes with unread badges and instant pop-up notifications.</p>
+        </div>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+        </div>
+        <div>
+          <h3 data-i18n="f12_t">Bilingual UI &amp; smart slide splitting</h3>
+          <p data-i18n="f12_b">Switch the entire interface between English and French on the fly across all windows. Long song verses automatically split into balanced sub-slides based on your max-lines setting.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -1775,6 +1958,11 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
                 <td data-i18n="k5_b">Opens the quick palette over songs, scripture and actions.</td>
               </tr>
               <tr>
+                <td><kbd>Ctrl</kbd>/<kbd>&#8984;</kbd> + <kbd>M</kbd></td>
+                <td><strong data-i18n="k17_a">Message search</strong></td>
+                <td data-i18n="k17_b">Opens smart full-text search across VOG and SHP sermons.</td>
+              </tr>
+              <tr>
                 <td><kbd>&uarr;</kbd> / <kbd>&darr;</kbd></td>
                 <td><strong data-i18n="k6_a">Navigate</strong></td>
                 <td data-i18n="k6_b">In the palette, moves through results and quick actions.</td>
@@ -1837,12 +2025,162 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
   </div>
 </section>
 
+<!-- 04 / Documentation -->
+<section class="band" id="docs">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow" data-i18n="dc_eyebrow">04 / Documentation</p>
+      <h2 data-i18n="dc_title">Built-in reference for your AV team</h2>
+      <p class="lede" data-i18n="dc_lede">Everything you need to import your songbook, connect OBS for livestreaming, project sermons, and configure dual displays.</p>
+    </div>
+
+    <div class="doc-tabs" role="tablist" aria-label="Documentation topics">
+      <button type="button" class="doc-tab" role="tab" id="tab-import" aria-selected="false" aria-controls="panel-import" data-doc-tab="import" data-i18n="dt_import">Song Import</button>
+      <button type="button" class="doc-tab" role="tab" id="tab-obs" aria-selected="false" aria-controls="panel-obs" data-doc-tab="obs" data-i18n="dt_obs">OBS Overlay</button>
+      <button type="button" class="doc-tab" role="tab" id="tab-message" aria-selected="true" aria-controls="panel-message" data-doc-tab="message" data-i18n="dt_message">Message Library</button>
+      <button type="button" class="doc-tab" role="tab" id="tab-displays" aria-selected="false" aria-controls="panel-displays" data-doc-tab="displays" data-i18n="dt_displays">Displays &amp; Remote</button>
+    </div>
+
+    <div id="panel-import" class="doc-panel" role="tabpanel" aria-labelledby="tab-import" data-doc-panel="import" hidden>
+      <div class="doc-grid">
+        <article class="doc-card">
+          <h3 data-i18n="di1_t">Supported formats &amp; batch import</h3>
+          <p data-i18n="di1_b">Drop files or pick them in Settings → Library. Kairos ships downloadable Text and JSON templates and detects duplicates automatically (Skip, Import as copy, or Overwrite).</p>
+          <ul class="doc-list">
+            <li data-i18n="di1_l1"><strong>Kairos Simple Song</strong> (<code>.txt</code>, <code>.song</code>): plain text editable in Notepad or Word; separate multiple songs in one file with a <code>---</code> line for single-file batch import.</li>
+            <li data-i18n="di1_l2"><strong>ChordPro</strong> (<code>.cho</code>, <code>.chopro</code>, <code>.chordpro</code>, <code>.crd</code>, <code>.pro</code>): directives and inline <code>[G]</code> chords; toggle <em>Keep inline chords</em> during import.</li>
+            <li data-i18n="di1_l3"><strong>Kairos JSON</strong> (<code>.json</code>): structured single or multi-song export with full metadata, parts, and arrangements.</li>
+            <li data-i18n="di1_l4"><strong>Slide Splitting</strong>: long song parts exceeding 2&times; your max-lines cap (default 6, range 2–20) split cleanly into <code>(1/2)</code> and <code>(2/2)</code> sub-slides.</li>
+          </ul>
+        </article>
+        <article class="doc-card">
+          <h3 data-i18n="di2_t">Kairos Simple Song syntax</h3>
+          <p data-i18n="di2_b">Optional leading headers (<code>Title</code>, <code>Author</code>, <code>Key</code>, <code>Tempo</code>, <code>CCLI</code>, <code>Copyright</code>, <code>Arrangement</code>) followed by <code>[Verse 1]</code>, <code>[Chorus]</code>, or <code>[Bridge]</code> sections:</p>
+          <pre class="doc-code">Title: Amazing Grace
+Author: John Newton
+Key: G
+Tempo: 72
+Arrangement: V1 V2 C V3 C
+
+[Verse 1]
+Amazing grace, how sweet the sound
+That saved a wretch like me
+
+[Chorus]
+How sweet the sound
+Of amazing grace
+
+---
+
+Title: Way Maker
+Key: E</pre>
+        </article>
+      </div>
+    </div>
+
+    <div id="panel-obs" class="doc-panel" role="tabpanel" aria-labelledby="tab-obs" data-doc-panel="obs" hidden>
+      <div class="doc-grid">
+        <article class="doc-card">
+          <h3 data-i18n="do1_t">Connect OBS Studio in two steps</h3>
+          <p data-i18n="do1_b">Kairos serves a dedicated live slide overlay from its built-in local server so your livestream gets crisp lyrics and scripture without screen-capturing the projector.</p>
+          <ul class="doc-list">
+            <li data-i18n="do1_l1">Open <strong>Settings → Displays → OBS Source</strong> and copy the generated <code>/obs</code> URL.</li>
+            <li data-i18n="do1_l2">In OBS Studio, add a <strong>Browser Source</strong>, paste the URL, and match your canvas resolution (e.g. <code>1920&times;1080</code>).</li>
+            <li data-i18n="do1_l3">Adjust options anytime and click <strong>Save &amp; Apply</strong> — open OBS Browser Sources update live.</li>
+          </ul>
+        </article>
+        <article class="doc-card">
+          <h3 data-i18n="do2_t">Configurable overlay options</h3>
+          <p data-i18n="do2_b">Tailor the stream overlay independently from the sanctuary projector theme:</p>
+          <ul class="doc-list">
+            <li data-i18n="do2_l1"><strong>Background</strong>: Transparent (for lower-thirds over camera video), White, or any of the 12 sanctuary gradients with adjustable opacity (0–100%).</li>
+            <li data-i18n="do2_l2"><strong>Position &amp; Alignment</strong>: Center or Bottom (lower-third) placement with Left, Center, or Right text alignment.</li>
+            <li data-i18n="do2_l3"><strong>Typography</strong>: Custom font family, text size, line height, text shadow strength, and optional song/scripture title footer.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <div id="panel-message" class="doc-panel" role="tabpanel" aria-labelledby="tab-message" data-doc-panel="message">
+      <article class="doc-card msg-intro">
+        <div class="msg-intro-row">
+          <div class="msg-intro-text">
+            <p data-i18n="dm_p1">In this end time, God has visited this last generation in an extraordinary way through the prophetic ministry of His servant, William Marrion Branham. Born on April 6, 1909 in Burksville, Kentucky, USA, his remarkable life was marked by supernatural phenomena such as: visions and prophecies (which always came to pass), the appearance of angels, miraculous healings, the resurrection of the dead, etc.</p>
+            <p data-i18n="dm_p2">William Marrion Branham is truly a prophet sent by Almighty God with signs and wonders to prepare the people for the Rapture before the coming of the great and terrible day of God’s judgment, as announced and promised:</p>
+          </div>
+          <img class="msg-intro-img" src="https://branham.org/azure/branham/f851ea88-16f2-4261-a137-6a14b92eb98f.jpg" alt="Portrait of William Marrion Branham" loading="lazy">
+        </div>
+
+        <blockquote class="msg-quote">
+          <span data-i18n="dm_quote">“Behold, I will send you Elijah the prophet before the coming of the great and dreadful day of the Lord. And he will turn the hearts… of the children to their fathers, lest I come and strike the earth with a curse.”</span>
+          <cite data-i18n="dm_cite">Malachi 4:5-6</cite>
+        </blockquote>
+
+        <div class="msg-intro-row">
+          <div class="msg-intro-text">
+            <p data-i18n="dm_p3">His teachings and doctrines, strictly based on the Holy Scriptures, the Bible, which he recognises as the only authority in matters of faith, showed that it is the Lord Jesus Christ, the supreme Deity, who is the only true God made flesh, and that His Name, Jesus Christ, is the only True Name among men for salvation; that faith in Him alone brings to Eternal Life, and that the only biblical baptism is by immersion in the Name of the Lord Jesus Christ.</p>
+          </div>
+          <img class="msg-intro-img" src="https://branham.org/azure/branham/c94b616a-7583-4c65-95b1-29f76e70b627.jpg" alt="William Marrion Branham" loading="lazy">
+        </div>
+
+        <p class="msg-pub">
+          <span data-i18n="dm_pub_pre">This library contains all of Brother Branham’s sermons available in English and French by publisher:</span><br/>
+          <a href="https://branham.org/en/MessageAudio" target="_blank" rel="noopener noreferrer" data-i18n="dm_pub_vog">VOG – Voice Of God Recordings</a>
+          <span data-i18n="dm_pub_and">and</span>
+          <a href="https://shekinahgospel.org/shekinah-publication" target="_blank" rel="noopener noreferrer" data-i18n="dm_pub_shp">SHP – Shekinah Publication</a>.
+        </p>
+      </article>
+
+      <div class="doc-grid">
+        <article class="doc-card">
+          <h3 data-i18n="dm1_t">Unified VOG &amp; SHP editions</h3>
+          <p data-i18n="dm1_b">The <strong>Message</strong> tab brings together Voice of God (VOG) and SHP sermon records offline, keyed by sermon date code.</p>
+          <ul class="doc-list">
+            <li data-i18n="dm1_l1">Switch between <strong>English</strong> and <strong>French</strong> editions and compare two editions side by side when available.</li>
+            <li data-i18n="dm1_l2">Press <kbd>Ctrl</kbd>/<kbd>&#8984;</kbd> + <kbd>M</kbd> anywhere to run a smart full-text search across sermons and jump straight to the matching paragraph.</li>
+            <li data-i18n="dm1_l3">Stage individual paragraphs into Preview or send them directly to Live, and reorder Message items freely in your service schedule.</li>
+          </ul>
+        </article>
+        <article class="doc-card">
+          <h3 data-i18n="dm2_t">Message Live Typography</h3>
+          <p data-i18n="dm2_b">In <strong>Settings → Presentation Theme</strong>, customize how Message paragraphs look on the Live projector without changing your song or Bible theme:</p>
+          <ul class="doc-list">
+            <li data-i18n="dm2_l1"><strong>Font Family</strong>: Inherit the slide theme or pick any bundled font (DM Sans, Outfit, IBM Plex Sans, Source Serif 4, Open Sans, Tahoma, etc.).</li>
+            <li data-i18n="dm2_l2"><strong>Size, Weight &amp; Spacing</strong>: Scale from <code>60%</code> to <code>500%</code>, choose Regular (400) through Bold (700), and tune line spacing (<code>0.90</code>–<code>2.50</code>) with a live preview.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <div id="panel-displays" class="doc-panel" role="tabpanel" aria-labelledby="tab-displays" data-doc-panel="displays" hidden>
+      <div class="doc-grid">
+        <article class="doc-card">
+          <h3 data-i18n="dd1_t">Isolated Projector &amp; Presenter windows</h3>
+          <p data-i18n="dd1_b">Assign physical monitors for <strong>LIVE output (projector)</strong> and <strong>PREVIEW output (presenter)</strong> in Settings → Displays. Open windows re-seat immediately.</p>
+          <ul class="doc-list">
+            <li data-i18n="dd1_l1"><strong>Never blank the screen</strong>: The projector runs in its own isolated OS window and holds the active frame even if the operator UI panics or a display hot-plugs.</li>
+            <li data-i18n="dd1_l2"><strong>Presenter controls</strong>: Undock the Presenter modal into a dedicated window, toggle <em>Always show presenter window fullscreen</em>, or share its LAN URL with musicians.</li>
+          </ul>
+        </article>
+        <article class="doc-card">
+          <h3 data-i18n="dd2_t">LAN Remote &amp; Stage Chat</h3>
+          <p data-i18n="dd2_b">Enable <em>Allow phones on this network</em> in Settings → Remote to pair devices on Sanctuary Wi-Fi via QR code.</p>
+          <ul class="doc-list">
+            <li data-i18n="dd2_l1"><strong>Controller vs Viewer Only</strong>: Separate pairing tokens let worship leaders control slides or give musicians a read-only stage monitor.</li>
+            <li data-i18n="dd2_l2"><strong>Messages &amp; Chat</strong>: Send silent notes or quick alerts between the AV booth, Presenter screen, and mobile remotes.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Request Form -->
 <section class="band band-alt" id="request">
   <div class="wrap req">
     <div>
       <div class="head" style="margin-bottom:28px">
-        <p class="eyebrow" data-i18n="rq_eyebrow">Request access</p>
+        <p class="eyebrow" data-i18n="rq_eyebrow">Request Download</p>
         <h2 data-i18n="rq_title">Tell us about your church</h2>
         <p class="lede" data-i18n="rq_lede">Kairos is completely free and distributed by request for now. Tell us about your team and setup and we will send the installer and first-run steps.</p>
       </div>
@@ -1898,7 +2236,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
           <p class="err" id="e-consent"></p>
         </div>
         <div>
-          <button class="btn btn-primary" type="submit" id="sendBtn" data-i18n="fm_submit">Send request</button>
+          <button class="btn btn-primary" type="submit" id="sendBtn" data-i18n="fm_submit">Download</button>
         </div>
       </form>
 
@@ -1935,11 +2273,11 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
   </div>
 </section>
 
-<!-- 04 / FAQ -->
+<!-- 05 / FAQ -->
 <section class="band" id="faq">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow" data-i18n="fa_eyebrow">04 / FAQ</p>
+      <p class="eyebrow" data-i18n="fa_eyebrow">05 / FAQ</p>
       <h2 data-i18n="fa_title">Common questions before you switch</h2>
     </div>
     <div class="faq">
@@ -1965,7 +2303,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
       </details>
       <details>
         <summary data-i18n="q6_t">Can I import ChordPro and text files?</summary>
-        <p data-i18n="q6_b">Yes. Chords, sections and duplicates are detected automatically during import.</p>
+        <p data-i18n="q6_b">Yes. Kairos imports plain-text Simple Song files (.txt, .song — including multi-song batch files separated by ---), ChordPro (.cho/.chordpro), and Kairos JSON, detecting chords, sections, and duplicates automatically.</p>
       </details>
       <details>
         <summary data-i18n="q7_t">Which operating systems are supported?</summary>
@@ -1978,6 +2316,14 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
       <details>
         <summary data-i18n="q9_t">Are the bundled texts legal to project?</summary>
         <p data-i18n="q9_b">The King James, World English, Darby and Louis Segond Bibles ship in the public domain — free to display, copy and reuse. Amplified and ESV texts are included for churches that hold those licences; check your terms before projecting them.</p>
+      </details>
+      <details>
+        <summary data-i18n="q10_t">Can I send live lyrics to OBS for livestreaming?</summary>
+        <p data-i18n="q10_b">Yes. Settings → Displays includes a configurable OBS Browser Source (/obs) with transparent or themed backgrounds, lower-third positioning, custom font, shadow, and opacity.</p>
+      </details>
+      <details>
+        <summary data-i18n="q11_t">Does Kairos support French and sermon projection?</summary>
+        <p data-i18n="q11_b">Yes. You can switch the entire interface between English and French in Settings without restarting, and the Message tab provides offline VOG and SHP sermon editions in both languages with side-by-side comparison.</p>
       </details>
     </div>
   </div>
@@ -2001,8 +2347,9 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
         <li><a href="#workspace" data-i18n="ft_ws">The workspace</a></li>
         <li><a href="#features" data-i18n="nav_features">Features</a></li>
         <li><a href="#how" data-i18n="nav_how">How it works</a></li>
+        <li><a href="#docs" data-i18n="nav_docs">Docs</a></li>
         <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
-        <li><a href="#request" data-i18n="nav_request">Request access</a></li>
+        <li><a href="#request" data-i18n="nav_request">Request Download</a></li>
       </ul>
     </div>
     <p class="legal">&copy; 2026 Kairos Worship Technologies. <span data-i18n="ft_built">Built by</span> <a href="mailto:nmbuyi@proton.me">Orman Neville Mbuyi</a>.</p>
@@ -2015,7 +2362,10 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
 
   /* ---- Configuration variables ---- */
   var CONFIG = {
-    contactEmail: 'nmbuyi@proton.me'      // Email shown next to request form
+    contactEmail: 'nmbuyi@proton.me',     // Email shown next to request form
+    supabaseFunctionUrl: 'https://jlkytnvpoptrhpuhoyia.supabase.co/functions/v1/emailMe',
+    releaseBaseUrl: 'https://github.com/ONeville/kairos/releases/tag/',
+    releaseTag: 'v1.2.2'
   };
 
   function $(id) { return document.getElementById(id); }
@@ -2029,14 +2379,14 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
   /* ---- Language (EN/FR) ---- */
   var STRINGS = {
     en: {
-      nav_how: 'How it works', nav_features: 'Features', nav_faq: 'FAQ', nav_request: 'Request access',
+      nav_how: 'How it works', nav_features: 'Features', nav_docs: 'Docs', nav_faq: 'FAQ', nav_request: 'Request Download',
       hero_eyebrow: 'The appointed time',
       hero_title: 'Nothing reaches the screen by accident.',
       hero_lede: 'Kairos is presentation software for church services. Plan the running order, search songs and scripture with no internet, check every slide privately, then take it live yourself. Runs on Windows and macOS —',
       hero_free: '100% free, by request.',
-      btn_request: 'Request access', btn_try: 'Try the switcher',
+      btn_request: 'Request Download', btn_try: 'Try the switcher',
       pill_os: 'Windows and macOS', pill_dual: 'Projector plus stage monitor', pill_offline: 'Works with no internet', pill_remote: 'Phone remote over Wi-Fi',
-      pill_free: '100% free', pill_pd: 'Public-domain Bibles built in',
+      pill_free: '100% free', pill_pd: 'Public-domain Bibles built in', pill_obs: 'OBS livestream overlay', pill_bilingual: 'English & French UI',
       ws_eyebrow: '01 / The workspace', ws_title: 'Try the switcher before you commit',
       ws_lede: 'A working sample of the Sunday workflow. Search the library, click a section to stage it, then press Take. Click the workspace once and the keyboard works too: Space takes, B blacks out, C clears the words, L shows the logo, 0 finds the chorus.',
       f_eyebrow: '02 / Features', f_title: 'Built for the people who run it',
@@ -2049,6 +2399,10 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
       f6_t: 'A phone as the remote', f6_b: 'Scan a QR code and any phone or tablet on the church Wi-Fi becomes a controller or a read-only stage monitor. Nothing to install and no account to make.',
       f7_t: 'Panic keys that always answer', f7_b: 'B blacks the screen out, C clears the words and holds the background, L puts the church logo up. One key each, no menus, no mouse.',
       f8_t: 'A usage log for copyright reporting', f8_b: 'Every song that goes live is logged with its author and timestamp. Export a CSV when the reporting comes round, and Kairos keeps a daily snapshot of your library.',
+      f9_t: 'OBS Browser-Source overlay', f9_b: 'Stream clean lyrics and scripture to OBS Studio over a local /obs URL. Pick transparent or themed backgrounds, lower-third or centered placement, custom font, shadow, and opacity.',
+      f10_t: 'Message library (VOG & SHP)', f10_b: 'Browse and project unified VOG and SHP sermon editions offline in English and French, compare editions side by side, search every paragraph with Ctrl+M, and style Live sermon typography independently.',
+      f11_t: 'Stage chat & quick alerts', f11_b: 'Send silent messages and one-tap alerts from the AV booth to the Presenter window and connected LAN remotes with unread badges and instant pop-up notifications.',
+      f12_t: 'Bilingual UI & smart slide splitting', f12_b: 'Switch the entire interface between English and French on the fly across all windows. Long song verses automatically split into balanced sub-slides based on your max-lines setting.',
       hw_eyebrow: '03 / How it works', hw_title: 'Three moves, every Sunday',
       hw_lede: 'There is no mode to remember and no settings screen standing between you and the next song.',
       s1_t: 'Plan the order', s1_b: 'Start from last Sunday or a template, then set the songs, readings and the time you want to finish. Every item is drawn at the width of its planned minutes, so you can see where the time is going.',
@@ -2072,43 +2426,98 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
       k14_a: 'Open projector', k14_b: 'Two quick presses open the projector window.',
       k15_a: 'Fullscreen', k15_b: 'In the projector window, toggles fullscreen; Esc closes it.',
       k16_a: 'Undo / Redo', k16_b: 'Reverses or restores library and schedule edits.',
-      rq_eyebrow: 'Request access', rq_title: 'Tell us about your church',
+      k17_a: 'Message search', k17_b: 'Opens smart full-text search across VOG and SHP sermons.',
+      dc_eyebrow: '04 / Documentation', dc_title: 'Built-in reference for your AV team',
+      dc_lede: 'Everything you need to import your songbook, connect OBS for livestreaming, project sermons, and configure dual displays.',
+      dt_import: 'Song Import', dt_obs: 'OBS Overlay', dt_message: 'Message Library', dt_displays: 'Displays & Remote',
+      di1_t: 'Supported formats & batch import',
+      di1_b: 'Drop files or pick them in Settings → Library. Kairos ships downloadable Text and JSON templates and detects duplicates automatically (Skip, Import as copy, or Overwrite).',
+      di1_l1: 'Kairos Simple Song (.txt, .song): plain text editable in Notepad or Word; separate multiple songs in one file with a --- line for single-file batch import.',
+      di1_l2: 'ChordPro (.cho, .chopro, .chordpro, .crd, .pro): directives and inline [G] chords; toggle Keep inline chords during import.',
+      di1_l3: 'Kairos JSON (.json): structured single or multi-song export with full metadata, parts, and arrangements.',
+      di1_l4: 'Slide Splitting: long song parts exceeding 2× your max-lines cap (default 6, range 2–20) split cleanly into (1/2) and (2/2) sub-slides.',
+      di2_t: 'Kairos Simple Song syntax',
+      di2_b: 'Optional leading headers (Title, Author, Key, Tempo, CCLI, Copyright, Arrangement) followed by [Verse 1], [Chorus], or [Bridge] sections:',
+      do1_t: 'Connect OBS Studio in two steps',
+      do1_b: 'Kairos serves a dedicated live slide overlay from its built-in local server so your livestream gets crisp lyrics and scripture without screen-capturing the projector.',
+      do1_l1: 'Open Settings → Displays → OBS Source and copy the generated /obs URL.',
+      do1_l2: 'In OBS Studio, add a Browser Source, paste the URL, and match your canvas resolution (e.g. 1920×1080).',
+      do1_l3: 'Adjust options anytime and click Save & Apply — open OBS Browser Sources update live.',
+      do2_t: 'Configurable overlay options',
+      do2_b: 'Tailor the stream overlay independently from the sanctuary projector theme:',
+      do2_l1: 'Background: Transparent (for lower-thirds over camera video), White, or any of the 12 sanctuary gradients with adjustable opacity (0–100%).',
+      do2_l2: 'Position & Alignment: Center or Bottom (lower-third) placement with Left, Center, or Right text alignment.',
+      do2_l3: 'Typography: Custom font family, text size, line height, text shadow strength, and optional song/scripture title footer.',
+      dm_p1: 'In this end time, God has visited this last generation in an extraordinary way through the prophetic ministry of His servant, William Marrion Branham. Born on April 6, 1909 in Burksville, Kentucky, USA, his remarkable life was marked by supernatural phenomena such as: visions and prophecies (which always came to pass), the appearance of angels, miraculous healings, the resurrection of the dead, etc.',
+      dm_p2: 'William Marrion Branham is truly a prophet sent by Almighty God with signs and wonders to prepare the people for the Rapture before the coming of the great and terrible day of God’s judgment, as announced and promised:',
+      dm_quote: '“Behold, I will send you Elijah the prophet before the coming of the great and dreadful day of the Lord. And he will turn the hearts… of the children to their fathers, lest I come and strike the earth with a curse.”',
+      dm_cite: 'Malachi 4:5-6',
+      dm_p3: 'His teachings and doctrines, strictly based on the Holy Scriptures, the Bible, which he recognises as the only authority in matters of faith, showed that it is the Lord Jesus Christ, the supreme Deity, who is the only true God made flesh, and that His Name, Jesus Christ, is the only True Name among men for salvation; that faith in Him alone brings to Eternal Life, and that the only biblical baptism is by immersion in the Name of the Lord Jesus Christ.',
+      dm_pub_pre: 'This library contains all of Brother Branham’s sermons available in English and French by publisher:',
+      dm_pub_vog: 'VOG – Voice Of God Recordings',
+      dm_pub_and: 'and',
+      dm_pub_shp: 'SHP – Shekinah Publication',
+      dm1_t: 'Unified VOG & SHP editions',
+      dm1_b: 'The Message tab brings together Voice of God (VOG) and SHP sermon records offline, keyed by sermon date code.',
+      dm1_l1: 'Switch between English and French editions and compare two editions side by side when available.',
+      dm1_l2: 'Press Ctrl/⌘ + M anywhere to run a smart full-text search across sermons and jump straight to the matching paragraph.',
+      dm1_l3: 'Stage individual paragraphs into Preview or send them directly to Live, and reorder Message items freely in your service schedule.',
+      dm2_t: 'Message Live Typography',
+      dm2_b: 'In Settings → Presentation Theme, customize how Message paragraphs look on the Live projector without changing your song or Bible theme:',
+      dm2_l1: 'Font Family: Inherit the slide theme or pick any bundled font (DM Sans, Outfit, IBM Plex Sans, Source Serif 4, Open Sans, Tahoma, etc.).',
+      dm2_l2: 'Size, Weight & Spacing: Scale from 60% to 500%, choose Regular (400) through Bold (700), and tune line spacing (0.90–2.50) with a live preview.',
+      dd1_t: 'Isolated Projector & Presenter windows',
+      dd1_b: 'Assign physical monitors for LIVE output (projector) and PREVIEW output (presenter) in Settings → Displays. Open windows re-seat immediately.',
+      dd1_l1: 'Never blank the screen: The projector runs in its own isolated OS window and holds the active frame even if the operator UI panics or a display hot-plugs.',
+      dd1_l2: 'Presenter controls: Undock the Presenter modal into a dedicated window, toggle Always show presenter window fullscreen, or share its LAN URL with musicians.',
+      dd2_t: 'LAN Remote & Stage Chat',
+      dd2_b: 'Enable Allow phones on this network in Settings → Remote to pair devices on Sanctuary Wi-Fi via QR code.',
+      dd2_l1: 'Controller vs Viewer Only: Separate pairing tokens let worship leaders control slides or give musicians a read-only stage monitor.',
+      dd2_l2: 'Messages & Chat: Send silent notes or quick alerts between the AV booth, Presenter screen, and mobile remotes.',
+      rq_eyebrow: 'Request Download', rq_title: 'Tell us about your church',
       rq_lede: 'Kairos is completely free and distributed by request for now. Tell us about your team and setup and we will send the installer and first-run steps.',
       fm_name: 'Your name', fm_name_ph: 'Pastor or AV director', fm_org: 'Church or organization', fm_role: 'Your role', fm_choose: 'Choose one',
       fm_role1: 'Worship leader / music director', fm_role2: 'Media / AV team volunteer', fm_role3: 'Senior pastor / teaching pastor', fm_role4: 'Church administrator', fm_role5: 'Other ministry staff',
       fm_platform: 'Computer in your AV booth', fm_both: 'Both',
       fm_note: 'Your current presentation software', fm_optional: '(optional)', fm_note_ph: 'ProPresenter, EasyWorship, PowerPoint? What gets in your way?',
-      fm_consent: 'I agree to receive download access and onboarding email from the Kairos team.', fm_submit: 'Send request',
+      fm_consent: 'I agree to receive download access and onboarding email from the Kairos team.', fm_submit: 'Download',
       next_title: 'What happens next',
       next1_t: 'We reply personally', next1_b: 'You get the installer for your system and the setup steps — no licence key needed.',
       next2_t: 'Import your library', next2_b: 'ChordPro and plain-text songs come in with chords and sections intact.',
       next3_t: 'Rehearse on both screens', next3_b: 'Test the projector and stage monitor with your team before Sunday.',
       next_contact: 'Questions first? Reach us at',
-      fa_eyebrow: '04 / FAQ', fa_title: 'Common questions before you switch',
+      fa_eyebrow: '05 / FAQ', fa_title: 'Common questions before you switch',
       q1_t: 'How does the dual display work?', q1_b: 'Kairos opens a separate window for the sanctuary projector and one for the stage monitor. You pick which physical screen each one uses, and the app remembers it and reopens full screen.',
       q2_t: 'Do I need internet on Sunday morning?', q2_b: 'No. Songs, Bibles, plans and settings live on your computer. A Wi-Fi dropout cannot stop the service.',
       q3_t: 'Can the band use a phone or tablet as a remote?', q3_b: 'Yes. Anyone on the church Wi-Fi scans a QR code and opens the remote in the browser, either as a controller or as a read-only stage monitor.',
       q4_t: 'Can a new volunteer run it without training?', q4_b: 'Yes. Searching never touches the screen, the preview is private, and one press on Space sends the slide live.',
       q5_t: 'How does copyright reporting work?', q5_b: 'Every song taken live is written to a usage log. When the reporting comes round, export the CSV.',
-      q6_t: 'Can I import ChordPro and text files?', q6_b: 'Yes. Chords, sections and duplicates are detected automatically during import.',
+      q6_t: 'Can I import ChordPro and text files?', q6_b: 'Yes. Kairos imports plain-text Simple Song files (.txt, .song — including multi-song batch files separated by ---), ChordPro (.cho/.chordpro), and Kairos JSON, detecting chords, sections, and duplicates automatically.',
       q7_t: 'Which operating systems are supported?', q7_b: 'Windows 10/11 and macOS, Apple Silicon and Intel. A Linux build follows later.',
       q8_t: 'Is it really free?', q8_b: 'Yes — Kairos is completely free, for everyone. There is no subscription, no licence fee and no seat limit; access is simply by request for now.',
       q9_t: 'Are the bundled texts legal to project?', q9_b: 'The King James, World English, Darby and Louis Segond Bibles ship in the public domain — free to display, copy and reuse. Amplified and ESV texts are included for churches that hold those licences; check your terms before projecting them.',
+      q10_t: 'Can I send live lyrics to OBS for livestreaming?', q10_b: 'Yes. Settings → Displays includes a configurable OBS Browser Source (/obs) with transparent or themed backgrounds, lower-third positioning, custom font, shadow, and opacity.',
+      q11_t: 'Does Kairos support French and sermon projection?', q11_b: 'Yes. You can switch the entire interface between English and French in Settings without restarting, and the Message tab provides offline VOG and SHP sermon editions in both languages with side-by-side comparison.',
       ft_verse: '“The time is fulfilled, and the kingdom of God is at hand.”', ft_ws: 'The workspace', ft_built: 'Built by',
       err_name: 'Please enter your name.', err_email: 'Please enter your email address.', err_email_bad: 'Please enter a valid email address (e.g. name@church.org).',
       err_org: 'Please enter your church or organization name.', err_role: 'Please choose your primary role.', err_os: 'Please select the operating system used in your AV booth.', err_consent: 'Please check this box to receive your access invite.',
       mail_btn: 'Open email client again', mail_title: 'Opening your email application',
-      mail_body: 'Your request has been prepared and addressed to {EMAIL}. If your email client does not open automatically, click the button below to send your request.'
+      mail_body: 'Your request has been prepared and addressed to {EMAIL}. If your email client does not open automatically, click the button below to send your request.',
+      mail_sending: 'Sending…',
+      mail_sent_title: 'Request sent',
+      mail_sent_body: 'Thank you! Your access request has been sent to the Kairos team. We will reply personally with your installer and setup steps.',
+      mail_err_title: 'Could not send automatically',
+      mail_err_body: 'We could not reach the mail service ({ERR}). You can still send your request using your email client below.'
     },
     fr: {
-      nav_how: 'Comment ça marche', nav_features: 'Fonctionnalités', nav_faq: 'FAQ', nav_request: 'Demander l’accès',
+      nav_how: 'Comment ça marche', nav_features: 'Fonctionnalités', nav_docs: 'Documentation', nav_faq: 'FAQ', nav_request: 'Demander le téléchargement',
       hero_eyebrow: 'Le moment choisi',
       hero_title: 'Rien n’arrive à l’écran par accident.',
       hero_lede: 'Kairos est un logiciel de présentation pour les services d’église. Planifiez le déroulé, recherchez chants et Écritures sans internet, vérifiez chaque diapositive en privé, puis passez-la au direct vous-même. Fonctionne sous Windows et macOS —',
       hero_free: '100 % gratuit, sur demande.',
-      btn_request: 'Demander l’accès', btn_try: 'Essayer le pupitre',
+      btn_request: 'Demander le téléchargement', btn_try: 'Essayer le pupitre',
       pill_os: 'Windows et macOS', pill_dual: 'Projecteur et moniteur de scène', pill_offline: 'Fonctionne sans internet', pill_remote: 'Télécommande par téléphone en Wi-Fi',
-      pill_free: '100 % gratuit', pill_pd: 'Bibles du domaine public intégrées',
+      pill_free: '100 % gratuit', pill_pd: 'Bibles du domaine public intégrées', pill_obs: 'Incrustation OBS pour le direct', pill_bilingual: 'Interface anglais et français',
       ws_eyebrow: '01 / L’espace de travail', ws_title: 'Essayez le pupitre avant de décider',
       ws_lede: 'Un exemple fonctionnel du déroulé du dimanche. Cherchez dans la bibliothèque, cliquez sur une section pour la préparer, puis appuyez sur Take. Cliquez une fois dans l’espace et le clavier répond : Espace envoie, B passe au noir, C efface les mots, L affiche le logo, 0 trouve le refrain.',
       f_eyebrow: '02 / Fonctionnalités', f_title: 'Conçu pour ceux qui le font fonctionner',
@@ -2121,6 +2530,10 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
       f6_t: 'Un téléphone comme télécommande', f6_b: 'Scannez un code QR et n’importe quel téléphone ou tablette sur le Wi-Fi de l’église devient un contrôleur ou un moniteur de scène en lecture seule. Rien à installer et aucun compte à créer.',
       f7_t: 'Des touches de secours qui répondent toujours', f7_b: 'B passe l’écran au noir, C efface les mots en gardant le fond, L affiche le logo de l’église. Une touche chacune, pas de menus, pas de souris.',
       f8_t: 'Un journal d’utilisation pour les droits d’auteur', f8_b: 'Chaque chant projeté est enregistré avec son auteur et son horodatage. Exportez un CSV au moment des déclarations, et Kairos conserve chaque jour un instantané de votre bibliothèque.',
+      f9_t: 'Source navigateur OBS pour le streaming', f9_b: 'Diffusez des paroles et Écritures nettes vers OBS Studio via une URL /obs locale. Choisissez un fond transparent ou thématique, un placement centré ou en tiers inférieur, la police, l’ombre et l’opacité.',
+      f10_t: 'Bibliothèque du Message (VOG et SHP)', f10_b: 'Consultez et projetez hors ligne les éditions unifiées VOG et SHP en français et en anglais, comparez-les côte à côte, recherchez chaque paragraphe avec Ctrl+M et réglez la typographie du direct séparément.',
+      f11_t: 'Messagerie de scène et alertes rapides', f11_b: 'Envoyez des messages silencieux et des alertes en un clic depuis la régie vers l’écran présentateur et les télécommandes Wi-Fi avec badges non lus et notifications instantanées.',
+      f12_t: 'Interface bilingue et découpage intelligent', f12_b: 'Basculez toute l’interface entre le français et l’anglais à la volée sur toutes les fenêtres. Les longs couplets sont automatiquement découpés en sous-diapositives équilibrées selon votre limite de lignes.',
       hw_eyebrow: '03 / Comment ça marche', hw_title: 'Trois gestes, chaque dimanche',
       hw_lede: 'Aucun mode à retenir, aucun écran de réglages entre vous et le chant suivant.',
       s1_t: 'Planifiez l’ordre', s1_b: 'Partez du dimanche dernier ou d’un modèle, puis définissez les chants, les lectures et l’heure de fin souhaitée. Chaque élément est dessiné à la largeur de ses minutes prévues, pour voir où passe le temps.',
@@ -2144,33 +2557,88 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
       k14_a: 'Ouvrir le projecteur', k14_b: 'Deux pressions rapides ouvrent la fenêtre projecteur.',
       k15_a: 'Plein écran', k15_b: 'Dans la fenêtre projecteur, bascule le plein écran ; Échap la ferme.',
       k16_a: 'Annuler / Rétablir', k16_b: 'Annule ou restaure les modifications de la bibliothèque et du planning.',
-      rq_eyebrow: 'Demander l’accès', rq_title: 'Parlez-nous de votre église',
+      k17_a: 'Recherche Message', k17_b: 'Ouvre la recherche plein texte intelligente dans les sermons VOG et SHP.',
+      dc_eyebrow: '04 / Documentation', dc_title: 'Référence intégrée pour votre équipe technique',
+      dc_lede: 'Tout ce qu’il faut pour importer votre recueil de chants, connecter OBS pour la diffusion en direct, projeter les sermons et configurer le double affichage.',
+      dt_import: 'Import de chants', dt_obs: 'Incrustation OBS', dt_message: 'Bibliothèque Message', dt_displays: 'Écrans et télécommande',
+      di1_t: 'Formats pris en charge et import par lot',
+      di1_b: 'Déposez des fichiers ou choisissez-les dans Réglages → Bibliothèque. Kairos fournit des modèles Texte et JSON téléchargeables et détecte les doublons automatiquement (Ignorer, Importer en copie ou Remplacer).',
+      di1_l1: 'Kairos Simple Song (.txt, .song) : texte brut modifiable dans le Bloc-notes ou Word ; séparez plusieurs chants par une ligne --- pour un import par lot en un seul fichier.',
+      di1_l2: 'ChordPro (.cho, .chopro, .chordpro, .crd, .pro) : directives et accords [G] intégrés ; choisissez de conserver ou non les accords à l’importation.',
+      di1_l3: 'Kairos JSON (.json) : export structuré d’un ou plusieurs chants avec métadonnées complètes, sections et arrangements.',
+      di1_l4: 'Découpage des diapositives : les sections dépassant 2× votre limite de lignes (6 par défaut, de 2 à 20) sont découpées proprement en sous-diapositives (1/2) et (2/2).',
+      di2_t: 'Syntaxe Kairos Simple Song',
+      di2_b: 'En-têtes facultatifs (Title, Author, Key, Tempo, CCLI, Copyright, Arrangement) suivis de sections [Verse 1], [Chorus] ou [Bridge] :',
+      do1_t: 'Connecter OBS Studio en deux étapes',
+      do1_b: 'Kairos sert une incrustation dédiée depuis son serveur local intégré afin que votre direct reçoive des paroles nettes sans capturer l’écran du projecteur.',
+      do1_l1: 'Ouvrez Réglages → Écrans → Source OBS et copiez l’URL /obs générée.',
+      do1_l2: 'Dans OBS Studio, ajoutez une Source Navigateur, collez l’URL et réglez la résolution (ex. 1920×1080).',
+      do1_l3: 'Modifiez les réglages à tout moment et cliquez sur Enregistrer et appliquer — les sources OBS ouvertes se mettent à jour en direct.',
+      do2_t: 'Options configurables de l’incrustation',
+      do2_b: 'Adaptez l’incrustation vidéo indépendamment du thème du projecteur de la salle :',
+      do2_l1: 'Arrière-plan : Transparent (pour les bandeaux bas sur caméra), Blanc ou l’un des 12 dégradés avec opacité réglable (0–100 %).',
+      do2_l2: 'Position et alignement : Centré ou Bas (tiers inférieur) avec alignement à gauche, centré ou à droite.',
+      do2_l3: 'Typographie : Police personnalisée, taille du texte, interligne, ombre portée et affichage facultatif du titre.',
+      dm_p1: 'En ce temps de la fin, Dieu a visité cette dernière génération d’une manière extraordinaire par le ministère prophétique de Son serviteur, William Marrion Branham. Né le 6 avril 1909 à Burksville, dans le Kentucky (États-Unis), sa vie remarquable a été marquée par des phénomènes surnaturels tels que des visions et des prophéties (qui se sont toujours accomplies), l’apparition d’anges, des guérisons miraculeuses, la résurrection des morts, etc.',
+      dm_p2: 'William Marrion Branham est véritablement un prophète envoyé par le Dieu Tout-Puissant avec des signes et des prodiges pour préparer le peuple à l’Enlèvement avant la venue du grand et terrible jour du jugement de Dieu, comme cela a été annoncé et promis :',
+      dm_quote: '« Voici, je vous enverrai Élie, le prophète, avant que le jour de l’Éternel arrive, ce jour grand et redoutable. Il ramènera le cœur des pères à leurs enfants, et le cœur des enfants à leurs pères, de peur que je ne vienne frapper le pays d’interdit. »',
+      dm_cite: 'Malachie 4:5-6',
+      dm_p3: 'Ses enseignements et ses doctrines, strictement fondés sur les Saintes Écritures, la Bible, qu’il reconnaît comme l’unique autorité en matière de foi, ont montré que c’est le Seigneur Jésus-Christ, la Divinité suprême, qui est le seul vrai Dieu fait chair, et que Son Nom, Jésus-Christ, est le seul Vrai Nom parmi les hommes pour le salut ; que la foi en Lui seul mène à la Vie Éternelle, et que le seul baptême biblique est par immersion au Nom du Seigneur Jésus-Christ.',
+      dm_pub_pre: 'Cette bibliothèque contient l’ensemble des prédications de Frère Branham disponibles en anglais et en français par éditeur :',
+      dm_pub_vog: 'VOG – Voice Of God Recordings',
+      dm_pub_and: 'et',
+      dm_pub_shp: 'SHP – Shekinah Publication',
+      dm1_t: 'Éditions unifiées VOG et SHP',
+      dm1_b: 'L’onglet Message réunit hors ligne les sermons Voice of God (VOG) et SHP, classés par code de date.',
+      dm1_l1: 'Passez de l’édition anglaise à l’édition française et comparez deux éditions côte à côte lorsqu’elles sont disponibles.',
+      dm1_l2: 'Appuyez sur Ctrl/⌘ + M partout pour lancer une recherche plein texte intelligente et ouvrir directement le paragraphe correspondant.',
+      dm1_l3: 'Préparez chaque paragraphe dans l’aperçu ou envoyez-le au direct, et réorganisez librement les éléments Message dans le planning.',
+      dm2_t: 'Typographie du Message au direct',
+      dm2_b: 'Dans Réglages → Thème de présentation, personnalisez l’affichage des paragraphes du Message sur le projecteur sans modifier le thème des chants ou de la Bible :',
+      dm2_l1: 'Police : Héritez du thème ou choisissez une police intégrée (DM Sans, Outfit, IBM Plex Sans, Source Serif 4, Open Sans, Tahoma, etc.).',
+      dm2_l2: 'Taille, graisse et interligne : Échelle de 60 % à 500 %, graisse Regular (400) à Bold (700) et interligne (0,90–2,50) avec aperçu en direct.',
+      dd1_t: 'Fenêtres Projecteur et Présentateur isolées',
+      dd1_b: 'Assignez les écrans physiques pour la sortie DIRECT (projecteur) et la sortie APERÇU (présentateur) dans Réglages → Écrans.',
+      dd1_l1: 'Ne jamais couper l’écran : le projecteur fonctionne dans sa propre fenêtre isolée et conserve l’image active même en cas de panne de l’interface ou de débranchement d’écran.',
+      dd1_l2: 'Contrôles du présentateur : détachez le présentateur dans une fenêtre dédiée, activez le plein écran permanent ou partagez son URL locale aux musiciens.',
+      dd2_t: 'Télécommande Wi-Fi et Messagerie de scène',
+      dd2_b: 'Activez Autoriser les téléphones sur ce réseau dans Réglages → Télécommande pour appairer les appareils par code QR.',
+      dd2_l1: 'Contrôleur ou Lecteur seul : des jetons séparés permettent de piloter les diapositives ou d’offrir aux musiciens un retour de scène en lecture seule.',
+      dd2_l2: 'Messages et chat : envoyez des notes silencieuses ou des alertes rapides entre la régie, l’écran présentateur et les télécommandes.',
+      rq_eyebrow: 'Demander le téléchargement', rq_title: 'Parlez-nous de votre église',
       rq_lede: 'Kairos est entièrement gratuit et distribué sur demande pour l’instant. Parlez-nous de votre équipe et de votre installation et nous vous enverrons l’installeur et les étapes de premier démarrage.',
       fm_name: 'Votre nom', fm_name_ph: 'Pasteur ou responsable AV', fm_org: 'Église ou organisation', fm_role: 'Votre rôle', fm_choose: 'Choisissez',
       fm_role1: 'Chef de louange / directeur musical', fm_role2: 'Bénévole média / AV', fm_role3: 'Pasteur principal / enseignant', fm_role4: 'Administrateur d’église', fm_role5: 'Autre personnel de ministère',
       fm_platform: 'Ordinateur de votre régie', fm_both: 'Les deux',
       fm_note: 'Votre logiciel de présentation actuel', fm_optional: '(facultatif)', fm_note_ph: 'ProPresenter, EasyWorship, PowerPoint ? Qu’est-ce qui vous gêne ?',
-      fm_consent: 'J’accepte de recevoir l’accès au téléchargement et les courriels d’accompagnement de l’équipe Kairos.', fm_submit: 'Envoyer la demande',
+      fm_consent: 'J’accepte de recevoir l’accès au téléchargement et les courriels d’accompagnement de l’équipe Kairos.', fm_submit: 'Télécharger',
       next_title: 'Et ensuite ?',
       next1_t: 'Nous répondons personnellement', next1_b: 'Vous recevez l’installeur pour votre système et les étapes d’installation — aucune clé de licence requise.',
       next2_t: 'Importez votre bibliothèque', next2_b: 'Les chants ChordPro et texte brut arrivent avec accords et sections intacts.',
       next3_t: 'Répétez sur les deux écrans', next3_b: 'Testez le projecteur et le moniteur de scène avec votre équipe avant dimanche.',
       next_contact: 'Des questions d’abord ? Écrivez-nous à',
-      fa_eyebrow: '04 / FAQ', fa_title: 'Questions fréquentes avant de changer',
+      fa_eyebrow: '05 / FAQ', fa_title: 'Questions fréquentes avant de changer',
       q1_t: 'Comment fonctionne le double affichage ?', q1_b: 'Kairos ouvre une fenêtre séparée pour le projecteur de la salle et une pour le moniteur de scène. Vous choisissez l’écran physique de chacune, et l’application s’en souvient et les rouvre en plein écran.',
       q2_t: 'Faut-il internet le dimanche matin ?', q2_b: 'Non. Chants, Bibles, plannings et réglages sont sur votre ordinateur. Une coupure de Wi-Fi ne peut pas interrompre le service.',
       q3_t: 'Le groupe peut-il utiliser un téléphone ou une tablette comme télécommande ?', q3_b: 'Oui. Toute personne sur le Wi-Fi de l’église scanne un code QR et ouvre la télécommande dans le navigateur, en contrôleur ou en moniteur de scène en lecture seule.',
       q4_t: 'Un nouveau bénévole peut-il l’utiliser sans formation ?', q4_b: 'Oui. La recherche ne touche jamais l’écran, l’aperçu est privé, et une pression sur Espace envoie la diapositive au direct.',
       q5_t: 'Comment fonctionne la déclaration des droits d’auteur ?', q5_b: 'Chaque chant projeté est inscrit dans un journal d’utilisation. Au moment de la déclaration, exportez le CSV.',
-      q6_t: 'Puis-je importer des fichiers ChordPro et texte ?', q6_b: 'Oui. Les accords, les sections et les doublons sont détectés automatiquement à l’importation.',
+      q6_t: 'Puis-je importer des fichiers ChordPro et texte ?', q6_b: 'Oui. Kairos importe les fichiers texte Simple Song (.txt, .song — y compris les fichiers par lot séparés par ---), ChordPro (.cho/.chordpro) et Kairos JSON, en détectant automatiquement accords, sections et doublons.',
       q7_t: 'Quels systèmes sont pris en charge ?', q7_b: 'Windows 10/11 et macOS, Apple Silicon et Intel. Une version Linux suivra.',
       q8_t: 'Est-ce vraiment gratuit ?', q8_b: 'Oui — Kairos est entièrement gratuit, pour tous. Aucun abonnement, aucun droit de licence, aucune limite de postes ; l’accès se fait simplement sur demande pour l’instant.',
       q9_t: 'Les textes fournis sont-ils libres de projection ?', q9_b: 'Les Bibles King James, World English, Darby et Louis Segond sont dans le domaine public — libres d’affichage, de copie et de réutilisation. Les textes Amplified et ESV sont aussi inclus pour les églises qui en détiennent la licence ; vérifiez vos droits avant de les projeter.',
+      q10_t: 'Puis-je envoyer les paroles en direct vers OBS pour le streaming ?', q10_b: 'Oui. Réglages → Écrans propose une Source Navigateur OBS (/obs) configurable avec fond transparent ou thématique, placement en tiers inférieur, police, ombre et opacité.',
+      q11_t: 'Kairos prend-il en charge le français et la projection de sermons ?', q11_b: 'Oui. Vous pouvez basculer toute l’interface entre l’anglais et le français dans les Réglages sans redémarrer, et l’onglet Message offre hors ligne les éditions de sermons VOG et SHP dans les deux langues avec comparaison côte à côte.',
       ft_verse: '« Le temps est accompli, et le royaume de Dieu est proche. »', ft_ws: 'L’espace de travail', ft_built: 'Réalisé par',
       err_name: 'Veuillez saisir votre nom.', err_email: 'Veuillez saisir votre adresse courriel.', err_email_bad: 'Veuillez saisir une adresse courriel valide (ex. nom@eglise.org).',
       err_org: 'Veuillez saisir le nom de votre église ou organisation.', err_role: 'Veuillez choisir votre rôle principal.', err_os: 'Veuillez sélectionner le système utilisé dans votre régie.', err_consent: 'Veuillez cocher cette case pour recevoir votre invitation.',
       mail_btn: 'Rouvrir le client courriel', mail_title: 'Ouverture de votre application courriel',
-      mail_body: 'Votre demande a été préparée et adressée à {EMAIL}. Si votre client courriel ne s’ouvre pas automatiquement, cliquez sur le bouton ci-dessous pour envoyer votre demande.'
+      mail_body: 'Votre demande a été préparée et adressée à {EMAIL}. Si votre client courriel ne s’ouvre pas automatiquement, cliquez sur le bouton ci-dessous pour envoyer votre demande.',
+      mail_sending: 'Envoi en cours…',
+      mail_sent_title: 'Demande envoyée',
+      mail_sent_body: 'Merci ! Votre demande d’accès a été transmise à l’équipe Kairos. Nous vous répondrons personnellement avec votre installeur et les étapes d’installation.',
+      mail_err_title: 'Envoi automatique impossible',
+      mail_err_body: 'Impossible de joindre le service d’envoi ({ERR}). Vous pouvez tout de même envoyer votre demande via votre client courriel ci-dessous.'
     }
   };
 
@@ -2208,6 +2676,21 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
       LANG = b.getAttribute('data-lang');
       try { localStorage.setItem('kairos-lang', LANG); } catch (_) {}
       applyLang();
+    });
+  });
+
+  /* ---- Documentation Tabs ---- */
+  var docTabs = document.querySelectorAll('[data-doc-tab]');
+  var docPanels = document.querySelectorAll('[data-doc-panel]');
+  Array.prototype.forEach.call(docTabs, function(tab) {
+    tab.addEventListener('click', function() {
+      var target = tab.getAttribute('data-doc-tab');
+      Array.prototype.forEach.call(docTabs, function(tBtn) {
+        tBtn.setAttribute('aria-selected', String(tBtn === tab));
+      });
+      Array.prototype.forEach.call(docPanels, function(panel) {
+        panel.hidden = panel.getAttribute('data-doc-panel') !== target;
+      });
     });
   });
 
@@ -2651,12 +3134,7 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
     resultBox.scrollIntoView({ block: 'nearest' });
   }
 
-  form.addEventListener('submit', function(ev) {
-    ev.preventDefault();
-    if (!validate()) return;
-    var data = collect();
-
-    var recipient = 'nmbuyi@proton.me';
+  function buildMailtoUrl(data, recipient) {
     var subject = 'Kairos Access Request - ' + data.name + (data.organization ? ' (' + data.organization + ')' : '');
     var bodyLines = [
       'Hello Orman,',
@@ -2673,12 +3151,77 @@ footer { border-top: 1px solid var(--line); padding-block: 48px; background: var
       '',
       'Thank you!'
     ];
+    return 'mailto:' + encodeURIComponent(recipient) +
+           '?subject=' + encodeURIComponent(subject) +
+           '&body=' + encodeURIComponent(bodyLines.join('\r\n'));
+  }
 
-    var mailtoUrl = 'mailto:' + encodeURIComponent(recipient) +
-                    '?subject=' + encodeURIComponent(subject) +
-                    '&body=' + encodeURIComponent(bodyLines.join('\r\n'));
+  function showReleaseSuccess() {
+    var releaseUrl = (CONFIG.releaseBaseUrl || 'https://github.com/ONeville/kairos/releases/tag/') + (CONFIG.releaseTag || 'v1.2.2');
+    var extra = el('div');
+    extra.style.display = 'grid';
+    extra.style.gap = '10px';
+    extra.style.marginTop = '8px';
 
-    // Trigger mail client via hyperlink
+    var link = el('a', null, releaseUrl);
+    link.href = releaseUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.style.wordBreak = 'break-all';
+    link.style.fontWeight = '600';
+    extra.appendChild(link);
+
+    show('ok', t('mail_sent_title'), t('mail_sent_body'), extra);
+    form.reset();
+  }
+
+  form.addEventListener('submit', function(ev) {
+    ev.preventDefault();
+    if (!validate()) return;
+    var data = collect();
+    var recipient = CONFIG.contactEmail || 'nmbuyi@proton.me';
+    var mailtoUrl = buildMailtoUrl(data, recipient);
+
+    if (CONFIG.supabaseFunctionUrl) {
+      var headers = { 'Content-Type': 'application/json' };
+      sendBtn.disabled = true;
+      sendBtn.textContent = t('mail_sending');
+      fetch(CONFIG.supabaseFunctionUrl, {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify(data)
+      })
+        .then(function(res) {
+          return res.json().catch(function() { return {}; }).then(function(body) {
+            if (body && body.logId) {
+              showReleaseSuccess();
+              return;
+            }
+            if (!res.ok || body.ok === false) {
+              throw new Error(body.error || ('HTTP ' + res.status));
+            }
+            showReleaseSuccess();
+          });
+        })
+        .catch(function(err) {
+          var extra = el('div');
+          extra.style.display = 'grid';
+          extra.style.gap = '10px';
+          extra.style.marginTop = '12px';
+          var btn = el('a', 'btn btn-primary', t('mail_btn'));
+          btn.href = mailtoUrl;
+          btn.style.justifySelf = 'start';
+          extra.appendChild(btn);
+          show('bad', t('mail_err_title'), t('mail_err_body').replace('{ERR}', err && err.message ? err.message : 'network error'), extra);
+        })
+        .finally(function() {
+          sendBtn.disabled = false;
+          sendBtn.textContent = t('fm_submit');
+        });
+      return;
+    }
+
+    // Trigger mail client via hyperlink fallback when no Supabase function URL is configured
     var link = document.createElement('a');
     link.href = mailtoUrl;
     document.body.appendChild(link);
